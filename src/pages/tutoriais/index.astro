@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TutorialCard from '@/components/content/TutorialCard.astro';
+---
+
+<BaseLayout title="Tutoriais - Simplificando LaTeX">
+  <main>
+    <h1>Tutoriais</h1>
+    <p>Aprenda LaTeX com nossos tutoriais passo a passo, do básico ao avançado.</p>
+
+    <div class="tutorials-grid">
+      <TutorialCard
+        title="Introdução ao LaTeX"
+        description="Conheça os conceitos básicos do LaTeX e como começar seu primeiro documento."
+        difficulty="Iniciante"
+        href="/tutoriais/introducao"
+      />
+      <TutorialCard
+        title="Formatação de Textos"
+        description="Aprenda a usar estilos de fonte, parágrafos e alinhamento em LaTeX."
+        difficulty="Iniciante"
+        href="/tutoriais/formatacao"
+      />
+      <TutorialCard
+        title="Trabalhando com Tabelas"
+        description="Domine a criação e customização de tabelas em LaTeX."
+        difficulty="Intermediário"
+        href="/tutoriais/tabelas"
+      />
+      <TutorialCard
+        title="Matemática em LaTeX"
+        description="Explore o ambiente matemático do LaTeX para equações complexas."
+        difficulty="Intermediário"
+        href="/tutoriais/matematica"
+      />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  p {
+    font-size: 1.125rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .tutorials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+</style>

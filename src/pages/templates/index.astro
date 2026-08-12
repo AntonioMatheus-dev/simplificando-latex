@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TemplateCard from '@/components/content/TemplateCard.astro';
+---
+
+<BaseLayout title="Templates - Simplificando LaTeX">
+  <main>
+    <h1>Templates</h1>
+    <p>Baixe nossos templates prontos para usar em seus projetos LaTeX.</p>
+
+    <div class="templates-grid">
+      <TemplateCard
+        title="Artigo Científico"
+        description="Template completo para artigos científicos com formatação de revista."
+        category="Artigos"
+        downloadUrl="/downloads/template-artigo.zip"
+      />
+      <TemplateCard
+        title="Tese/Dissertação"
+        description="Template para trabalhos acadêmicos com todas as seções necessárias."
+        category="Acadêmico"
+        downloadUrl="/downloads/template-tese.zip"
+      />
+      <TemplateCard
+        title="Apresentação Beamer"
+        description="Template de apresentação profissional com tema customizável."
+        category="Apresentações"
+        downloadUrl="/downloads/template-beamer.zip"
+      />
+      <TemplateCard
+        title="Relatório Técnico"
+        description="Template para relatórios técnicos e documentação de projetos."
+        category="Técnico"
+        downloadUrl="/downloads/template-relatorio.zip"
+      />
+      <TemplateCard
+        title="Livro"
+        description="Template para publicação de livros com suporte a múltiplos capítulos."
+        category="Publicações"
+        downloadUrl="/downloads/template-livro.zip"
+      />
+      <TemplateCard
+        title="Poster Acadêmico"
+        description="Template para posters de conferências e seminários."
+        category="Posters"
+        downloadUrl="/downloads/template-poster.zip"
+      />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  > p {
+    font-size: 1.125rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+</style>

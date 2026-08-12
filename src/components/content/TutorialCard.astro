@@ -1,0 +1,87 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  difficulty?: 'Iniciante' | 'Intermediário' | 'Avançado';
+  href: string;
+}
+
+const { title, description, difficulty = 'Iniciante', href } = Astro.props;
+---
+
+<a href={href} class="tutorial-card">
+  <div class="card-content">
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+  <div class="card-footer">
+    <span class={`difficulty difficulty-${difficulty.toLowerCase()}`}>
+      {difficulty}
+    </span>
+  </div>
+</a>
+
+<style>
+  .tutorial-card {
+    display: block;
+    background: white;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+    height: 100%;
+  }
+
+  .tutorial-card:hover {
+    border-color: #999;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .card-content {
+    margin-bottom: 1rem;
+  }
+
+  .card-content h3 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem 0;
+    color: #333;
+  }
+
+  .card-content p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .difficulty {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  .difficulty-iniciante {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+
+  .difficulty-intermediário {
+    background-color: #fed7aa;
+    color: #92400e;
+  }
+
+  .difficulty-avançado {
+    background-color: #fecaca;
+    color: #7f1d1d;
+  }
+</style>

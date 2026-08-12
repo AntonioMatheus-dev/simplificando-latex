@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Simplificando LaTeX">
+  <main>
+    <h1>Bem-vindo ao Simplificando LaTeX</h1>
+    <p>Explore tutoriais, roteiros, exemplos e templates de LaTeX.</p>
+    <nav>
+      <a href="/tutoriais">Tutoriais</a>
+      <a href="/roteiros">Roteiros</a>
+      <a href="/exemplos">Exemplos</a>
+      <a href="/templates">Templates</a>
+    </nav>
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    margin: auto;
+    padding: 1rem;
+    width: 800px;
+    max-width: calc(100% - 2rem);
+    color: rgb(51, 65, 85);
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1em;
+  }
+  nav {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  a {
+    padding: 0.5rem 1rem;
+    background-color: #f4f4f5;
+    text-decoration: none;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s;
+  }
+  a:hover {
+    background-color: #e4e4e7;
+  }
+</style>

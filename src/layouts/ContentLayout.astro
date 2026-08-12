@@ -1,0 +1,108 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  author?: string;
+  pubDate?: Date;
+}
+
+const { title, description, author, pubDate } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <article class="content-layout">
+    <header class="article-header">
+      <h1>{title}</h1>
+      {description && <p class="description">{description}</p>}
+      <div class="meta">
+        {author && <span class="author">Por {author}</span>}
+        {pubDate && <time datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString('pt-BR')}</time>}
+      </div>
+    </header>
+    <main class="article-content">
+      <slot />
+    </main>
+  </article>
+</BaseLayout>
+
+<style>
+  .content-layout {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .article-header {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #e4e4e7;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+
+  .description {
+    font-size: 1.125rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+
+  .meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: #999;
+  }
+
+  .article-content {
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .article-content :global(h2) {
+    font-size: 1.75rem;
+    margin: 1.5rem 0 0.75rem 0;
+    color: #333;
+  }
+
+  .article-content :global(h3) {
+    font-size: 1.25rem;
+    margin: 1rem 0 0.5rem 0;
+    color: #555;
+  }
+
+  .article-content :global(p) {
+    margin-bottom: 1rem;
+  }
+
+  .article-content :global(code) {
+    background-color: #f4f4f5;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-family: 'Courier New', monospace;
+  }
+
+  .article-content :global(pre) {
+    background-color: #f4f4f5;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+
+  .article-content :global(ul),
+  .article-content :global(ol) {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .article-content :global(li) {
+    margin-bottom: 0.5rem;
+  }
+</style>

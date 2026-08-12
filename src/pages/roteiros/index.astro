@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Roteiros - Simplificando LaTeX">
+  <main>
+    <h1>Roteiros</h1>
+    <p>Siga nossos roteiros detalhados para completar tarefas específicas em LaTeX.</p>
+
+    <div class="guides-list">
+      <article class="guide-item">
+        <h2>Como criar um artigo científico</h2>
+        <p>Passo a passo para criar um artigo acadêmico bem estruturado com LaTeX.</p>
+        <a href="/roteiros/artigo-cientifico" class="read-more">Ler roteiro →</a>
+      </article>
+
+      <article class="guide-item">
+        <h2>Criando sua primeira tese</h2>
+        <p>Guia completo para criar uma tese ou dissertação usando LaTeX.</p>
+        <a href="/roteiros/tese" class="read-more">Ler roteiro →</a>
+      </article>
+
+      <article class="guide-item">
+        <h2>Apresentações com Beamer</h2>
+        <p>Aprenda a criar apresentações profissionais usando a classe Beamer.</p>
+        <a href="/roteiros/beamer" class="read-more">Ler roteiro →</a>
+      </article>
+
+      <article class="guide-item">
+        <h2>Referências e Bibliografias</h2>
+        <p>Domine o uso de BibTeX e referências cruzadas em seus documentos.</p>
+        <a href="/roteiros/referencias" class="read-more">Ler roteiro →</a>
+      </article>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  > p {
+    font-size: 1.125rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .guides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .guide-item {
+    background: white;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    transition: all 0.2s;
+  }
+
+  .guide-item:hover {
+    border-color: #999;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .guide-item h2 {
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem 0;
+    color: #333;
+  }
+
+  .guide-item p {
+    color: #666;
+    margin: 0 0 1rem 0;
+  }
+
+  .read-more {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .read-more:hover {
+    color: #2563eb;
+  }
+</style>

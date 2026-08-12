@@ -1,0 +1,62 @@
+---
+interface Props {
+  title: string;
+  language?: string;
+  code: string;
+}
+
+const { title, language = 'latex', code } = Astro.props;
+---
+
+<div class="code-example">
+  <div class="code-header">
+    <h3>{title}</h3>
+    <span class="language">{language}</span>
+  </div>
+  <pre><code class={`language-${language}`}>{code}</code></pre>
+</div>
+
+<style>
+  .code-example {
+    margin: 1.5rem 0;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .code-header {
+    background-color: #f4f4f5;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e4e4e7;
+  }
+
+  .code-header h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .language {
+    font-size: 0.8rem;
+    background-color: #e4e4e7;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+
+  pre {
+    background-color: #1f2937;
+    color: #f3f4f6;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0;
+  }
+
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+</style>
