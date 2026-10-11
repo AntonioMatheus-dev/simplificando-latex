@@ -1,118 +1,137 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import CodeExample from '@/components/content/CodeExample.astro';
+import { getCollection } from 'astro:content';
+
+const exemplos = await getCollection('exemplos');
+
+const topicLabels: Record<string, string> = {
+  estrutura: 'Estrutura',
+  formatacao: 'Formatação',
+  imagens: 'Imagens',
+  tabelas: 'Tabelas',
+  equacoes: 'Equações',
+  citacoes: 'Citações',
+  referencias: 'Referências',
+  'normas-abnt': 'Normas ABNT',
+  erros: 'Erros',
+  'instalacao-configuracao': 'Instalação e Configuração',
+};
+
+const dificuldadeLabels: Record<string, string> = {
+  basico: 'Básico',
+  intermediario: 'Intermediário',
+  avancado: 'Avançado',
+};
 ---
 
 <BaseLayout title="Exemplos - Simplificando LaTeX">
-  <main>
-    <h1>Exemplos</h1>
-    <p>Veja exemplos de código LaTeX prontos para usar em seus projetos.</p>
+  <main class="page-list">
+    <header class="page-header">
+      <h1>Exemplos</h1>
+      <p>Veja exemplos de código LaTeX prontos para usar em seus projetos.</p>
+    </header>
 
-    <div class="examples-container">
-      <section class="examples-section">
-        <h2>Exemplos Básicos</h2>
-        <div class="examples-grid">
-          <CodeExample
-            title="Documento Simples"
-            language="latex"
-            code={`\\documentclass{article}
-\\usepackage[utf8]{inputenc}
-
-\\title{Meu Documento}
-\\author{Seu Nome}
-\\date{\\today}
-
-\\begin{document}
-\\maketitle
-
-Conteúdo do documento aqui.
-
-\\end{document}`}
-          />
-          <CodeExample
-            title="Lista Numerada"
-            language="latex"
-            code={`\\begin{enumerate}
-  \\item Primeiro item
-  \\item Segundo item
-  \\begin{enumerate}
-    \\item Subitem 1
-    \\item Subitem 2
-  \\end{enumerate}
-  \\item Terceiro item
-\\end{enumerate}`}
-          />
-        </div>
-      </section>
-
-      <section class="examples-section">
-        <h2>Matemática</h2>
-        <div class="examples-grid">
-          <CodeExample
-            title="Equação Inline"
-            language="latex"
-            code={`Para uma equação inline, use \\$x^2 + y^2 = z^2\\$.
-Isso pode ser usado no meio do texto.`}
-          />
-          <CodeExample
-            title="Equação Destacada"
-            language="latex"
-            code={`\\[
-  \\int_{a}^{b} f(x) \\, dx
-\\]
-
-ou
-
-\\begin{equation}
-  f(x) = x^2 + 2x + 1
-\\end{equation}`}
-          />
-        </div>
-      </section>
-    </div>
+    {exemplos.length === 0 ? (
+      <p class="empty-message">Nenhum exemplo disponível ainda.</p>
+    ) : (
+      <div class="examples-grid">
+        {exemplos.map((exemplo) => (
+          <a href={`/exemplos/${exemplo.id}`} class="example-card">
+            <div class="example-meta">
+              {exemplo.data.dificuldade && (
+                <span class="meta-badge">{dificuldadeLabels[exemplo.data.dificuldade] || exemplo.data.dificuldade}</span>
+              )}
+              <span class="meta-topic">{topicLabels[exemplo.data.topico] || exemplo.data.topico}</span>
+            </div>
+            <h2>{exemplo.data.titulo}</h2>
+            <p>{exemplo.data.descricao}</p>
+          </a>
+        ))}
+      </div>
+    )}
   </main>
 </BaseLayout>
 
 <style>
-  main {
-    max-width: 1200px;
+  .page-list {
+    max-width: 900px;
     margin: 0 auto;
-    padding: 2rem 1rem;
   }
 
-  h1 {
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-header h1 {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
     color: #333;
   }
 
-  > p {
+  .page-header p {
     font-size: 1.125rem;
     color: #666;
-    margin-bottom: 2rem;
+    margin: 0;
   }
 
-  .examples-container {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
-
-  .examples-section h2 {
-    font-size: 1.75rem;
-    margin-bottom: 1.5rem;
-    color: #333;
+  .empty-message {
+    color: #999;
+    font-style: italic;
   }
 
   .examples-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 1.5rem;
   }
 
-  @media (max-width: 768px) {
-    .examples-grid {
-      grid-template-columns: 1fr;
-    }
+  .example-card {
+    display: block;
+    background: white;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .example-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.1);
+  }
+
+  .example-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .meta-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #fef3c7;
+    color: #92400e;
+    text-transform: uppercase;
+  }
+
+  .meta-topic {
+    font-size: 0.7rem;
+    color: #666;
+  }
+
+  .example-card h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem 0;
+    color: #333;
+  }
+
+  .example-card p {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+    line-height: 1.5;
   }
 </style>

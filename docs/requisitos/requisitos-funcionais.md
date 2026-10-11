@@ -131,10 +131,10 @@ Uma lista de erros comuns como referência rápida (mensagem/tipo de erro, causa
 ## RF10 — Instalação e configuração
 
 **Descrição:**
-O sistema deve disponibilizar um guia prático para instalação e configuração de uma distribuição LaTeX recomendada, priorizando o sistema operacional mais utilizado pelo público-alvo.
+O sistema deve disponibilizar um guia prático para instalação e configuração de uma distribuição LaTeX recomendada para Windows e Linux.
 
 **Escopo do MVP:**
-O guia apresentará o processo de instalação passo a passo, configuração inicial e verificação de que o ambiente está funcionando. As demais distribuições e sistemas operacionais não serão detalhados, podendo ser contemplados futuramente.
+O guia apresentará o processo de instalação passo a passo para Windows (MiKTeX) e Linux (TeX Live via gerenciador de pacotes em Ubuntu/Debian, Fedora e Arch), configuração inicial e verificação de que o ambiente está funcionando. Outras distribuições Linux não serão detalhadas, podendo ser contempladas futuramente.
 
 **Prioridade:** Média.
 

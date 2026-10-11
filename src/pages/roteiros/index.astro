@@ -1,57 +1,83 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const roteiros = await getCollection('roteiros');
+
+const topicLabels: Record<string, string> = {
+  estrutura: 'Estrutura',
+  formatacao: 'Formatação',
+  imagens: 'Imagens',
+  tabelas: 'Tabelas',
+  equacoes: 'Equações',
+  citacoes: 'Citações',
+  referencias: 'Referências',
+  'normas-abnt': 'Normas ABNT',
+  erros: 'Erros',
+  'instalacao-configuracao': 'Instalação e Configuração',
+};
+
+const dificuldadeLabels: Record<string, string> = {
+  basico: 'Básico',
+  intermediario: 'Intermediário',
+  avancado: 'Avançado',
+};
 ---
 
 <BaseLayout title="Roteiros - Simplificando LaTeX">
-  <main>
-    <h1>Roteiros</h1>
-    <p>Siga nossos roteiros detalhados para completar tarefas específicas em LaTeX.</p>
+  <main class="page-list">
+    <header class="page-header">
+      <h1>Roteiros</h1>
+      <p>Siga nossos roteiros detalhados para completar tarefas específicas em LaTeX.</p>
+    </header>
 
-    <div class="guides-list">
-      <article class="guide-item">
-        <h2>Como criar um artigo científico</h2>
-        <p>Passo a passo para criar um artigo acadêmico bem estruturado com LaTeX.</p>
-        <a href="/roteiros/artigo-cientifico" class="read-more">Ler roteiro →</a>
-      </article>
-
-      <article class="guide-item">
-        <h2>Criando sua primeira tese</h2>
-        <p>Guia completo para criar uma tese ou dissertação usando LaTeX.</p>
-        <a href="/roteiros/tese" class="read-more">Ler roteiro →</a>
-      </article>
-
-      <article class="guide-item">
-        <h2>Apresentações com Beamer</h2>
-        <p>Aprenda a criar apresentações profissionais usando a classe Beamer.</p>
-        <a href="/roteiros/beamer" class="read-more">Ler roteiro →</a>
-      </article>
-
-      <article class="guide-item">
-        <h2>Referências e Bibliografias</h2>
-        <p>Domine o uso de BibTeX e referências cruzadas em seus documentos.</p>
-        <a href="/roteiros/referencias" class="read-more">Ler roteiro →</a>
-      </article>
-    </div>
+    {roteiros.length === 0 ? (
+      <p class="empty-message">Nenhum roteiro disponível ainda.</p>
+    ) : (
+      <div class="guides-list">
+        {roteiros.map((roteiro) => (
+          <article class="guide-item">
+            <div class="guide-meta">
+              {roteiro.data.dificuldade && (
+                <span class="meta-badge">{dificuldadeLabels[roteiro.data.dificuldade] || roteiro.data.dificuldade}</span>
+              )}
+              <span class="meta-topic">{topicLabels[roteiro.data.topico] || roteiro.data.topico}</span>
+            </div>
+            <h2>{roteiro.data.titulo}</h2>
+            <p>{roteiro.data.descricao}</p>
+            <a href={`/roteiros/${roteiro.id}`} class="read-more">Ler roteiro →</a>
+          </article>
+        ))}
+      </div>
+    )}
   </main>
 </BaseLayout>
 
 <style>
-  main {
-    max-width: 1200px;
+  .page-list {
+    max-width: 900px;
     margin: 0 auto;
-    padding: 2rem 1rem;
   }
 
-  h1 {
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-header h1 {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
     color: #333;
   }
 
-  > p {
+  .page-header p {
     font-size: 1.125rem;
     color: #666;
-    margin-bottom: 2rem;
+    margin: 0;
+  }
+
+  .empty-message {
+    color: #999;
+    font-style: italic;
   }
 
   .guides-list {
@@ -71,6 +97,27 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   .guide-item:hover {
     border-color: #999;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .guide-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .meta-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #d1fae5;
+    color: #065f46;
+    text-transform: uppercase;
+  }
+
+  .meta-topic {
+    font-size: 0.7rem;
+    color: #666;
   }
 
   .guide-item h2 {

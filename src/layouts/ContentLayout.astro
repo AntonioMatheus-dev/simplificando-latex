@@ -21,35 +21,37 @@ const { title, description, author, pubDate } = Astro.props;
         {pubDate && <time datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString('pt-BR')}</time>}
       </div>
     </header>
-    <main class="article-content">
+    <div class="article-content">
       <slot />
-    </main>
+    </div>
   </article>
 </BaseLayout>
 
 <style>
   .content-layout {
-    background: white;
-    border-radius: 0.5rem;
-    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
     margin-bottom: 2rem;
+    box-shadow: 0 8px 28px rgb(26 40 75 / .04);
   }
 
   .article-header {
     margin-bottom: 2rem;
     padding-bottom: 2rem;
-    border-bottom: 2px solid #e4e4e7;
+    border-bottom: 1px solid var(--line);
   }
 
   h1 {
     font-size: 2.5rem;
     margin-bottom: 1rem;
-    color: #333;
+    color: var(--ink);
   }
 
   .description {
     font-size: 1.125rem;
-    color: #666;
+    color: var(--muted);
     margin-bottom: 1rem;
   }
 
@@ -62,19 +64,19 @@ const { title, description, author, pubDate } = Astro.props;
 
   .article-content {
     line-height: 1.8;
-    color: #333;
+    color: var(--ink);
   }
 
   .article-content :global(h2) {
     font-size: 1.75rem;
     margin: 1.5rem 0 0.75rem 0;
-    color: #333;
+    color: var(--ink);
   }
 
   .article-content :global(h3) {
     font-size: 1.25rem;
     margin: 1rem 0 0.5rem 0;
-    color: #555;
+    color: #35415a;
   }
 
   .article-content :global(p) {

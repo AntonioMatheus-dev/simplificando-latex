@@ -1,0 +1,120 @@
+% ============================================================
+% Template para Artigo Científico
+% Formato compatível com periódicos e conferências
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------------------------------------------
+% Pacotes necessários
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{abstract}
+
+% ------------------------------------------------------------
+% Configurações de layout
+% ------------------------------------------------------------
+\geometry{
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm
+}
+
+% ------------------------------------------------------------
+% Dados do artigo (substitua pelos seus dados)
+% ------------------------------------------------------------
+\title{Título do Artigo Científico}
+
+\author{
+  Autor Primeiro\thanks{Instituição do primeiro autor, e-mail: autor1@exemplo.com} \and
+  Autor Segundo\thanks{Instituição do segundo autor, e-mail: autor2@exemplo.com}
+}
+
+\date{\today}
+
+% ============================================================
+\begin{document}
+
+\maketitle
+
+% ------------------------------------------------------------
+% Resumo
+% ------------------------------------------------------------
+\begin{abstract}
+\noindent
+Escreva aqui o resumo do artigo. O resumo deve conter entre 150 e 250 palavras,
+destacando o objetivo, metodologia, principais resultados e conclusões.
+\vspace{1em}
+\noindent\textbf{Palavras-chave:} palavra1; palavra2; palavra3; palavra4; palavra5
+\end{abstract}
+
+% ------------------------------------------------------------
+% Abstract (resumo em inglês)
+% ------------------------------------------------------------
+\selectlanguage{english}
+\begin{abstract}
+\noindent
+Write the abstract here. The abstract should contain between 150 and 250 words.
+\vspace{1em}
+\noindent\textbf{Keywords:} keyword1; keyword2; keyword3; keyword4; keyword5
+\end{abstract}
+\selectlanguage{portuguese}
+
+% ------------------------------------------------------------
+% Introdução
+% ------------------------------------------------------------
+\section{Introdução}
+
+% Apresente o tema, a relevância, o problema e os objetivos.
+% O artigo deve ter entre 5 e 15 páginas.
+
+% ------------------------------------------------------------
+% Revisão de Literatura
+% ------------------------------------------------------------
+\section{Revisão de Literatura}
+
+% Apresente os trabalhos relacionados e o estado da arte.
+
+% ------------------------------------------------------------
+% Metodologia
+% ------------------------------------------------------------
+\section{Metodologia}
+
+% Descreva a abordagem metodológica adotada.
+
+% ------------------------------------------------------------
+% Resultados
+% ------------------------------------------------------------
+\section{Resultados}
+
+% Apresente os resultados obtidos.
+
+% ------------------------------------------------------------
+% Discussão
+% ------------------------------------------------------------
+\section{Discussão}
+
+% Discuta os resultados à luz da literatura.
+
+% ------------------------------------------------------------
+% Conclusão
+% ------------------------------------------------------------
+\section{Conclusão}
+
+% Apresente as conclusões e trabalhos futuros.
+
+% ------------------------------------------------------------
+% Referências
+% ------------------------------------------------------------
+\bibliographystyle{plain}
+\bibliography{referencias}
+
+\end{document}

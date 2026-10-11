@@ -1,11 +1,52 @@
-# Instalação focada em uma distribuição recomendada
+# ADR-0010 — Instalação do LaTeX no MVP
 
-O questionário indica dificuldade com instalação e configuração (7/14 participantes). Entretanto, orientar para múltiplas distribuições e sistemas operacionais no MVP aumentaria significativamente o esforço de criação e manutenção do conteúdo, sem evidência de que o público-alvo utilize múltiplas distribuições.
+## Status
 
-Focar em uma distribuição recomendada simplifica o conteúdo, permite orientação passo a passo mais clara, e atende à necessidade do público-alvo que está iniciando no LaTeX.
+Aceito
 
-**Decisão:** O MVP disponibilizará um guia prático para instalação e configuração de uma distribuição LaTeX recomendada, priorizando o sistema operacional mais utilizado pelo público-alvo. O guia inclui instalação passo a passo, configuração inicial e verificação de funcionamento. Demais distribuições e sistemas operacionais ficam para evolução futura.
+## Contexto
 
-**Alternativas consideradas**
-- Múltiplas distribuições e sistemas operacionais: rejeitado — esforço de criação e manutenção desproporcional ao benefício no MVP.
-- Orientação conceitual com links para documentação oficial: rejeitado — menos útil para estudantes iniciantes que precisam de orientação concreta.
+Usuários iniciantes precisam de orientação para instalar um ambiente LaTeX antes de utilizar os conteúdos da plataforma.
+
+A primeira versão do projeto apresentava um guia focado exclusivamente no Windows e na distribuição MiKTeX. Entretanto, parte do público pode utilizar sistemas Linux, tornando útil oferecer também um caminho de instalação para esse ambiente.
+
+Ao mesmo tempo, não é objetivo do MVP documentar todas as distribuições Linux ou todas as possibilidades de configuração existentes.
+
+## Decisão
+
+O guia de instalação do MVP oferecerá orientações para:
+
+- **Windows**, utilizando o MiKTeX;
+- **Linux**, utilizando a TeX Live.
+
+No Linux, o guia apresentará exemplos para algumas distribuições amplamente utilizadas, como Ubuntu/Debian, Fedora e Arch Linux.
+
+O conteúdo não terá como objetivo cobrir todas as distribuições Linux, métodos alternativos de instalação ou todas as configurações possíveis.
+
+O guia também incluirá uma verificação da instalação utilizando o comando `pdflatex` e um documento LaTeX simples de teste.
+
+## Consequências
+
+### Positivas
+
+- O guia atende usuários de Windows e Linux.
+- Mantém uma orientação simples para iniciantes.
+- Evita apresentar uma quantidade excessiva de alternativas.
+- Permite verificar a instalação antes de avançar para os demais conteúdos da plataforma.
+
+### Negativas
+
+- Usuários de distribuições Linux não contempladas diretamente poderão precisar consultar documentação adicional.
+- O guia precisa ser atualizado caso os procedimentos de instalação das distribuições apresentadas mudem significativamente.
+- A inclusão do Linux aumenta um pouco a quantidade de conteúdo de manutenção do guia.
+
+## Fora do escopo
+
+Este ADR não inclui:
+
+- Cobertura de todas as distribuições Linux;
+- Instalação de todos os editores LaTeX existentes;
+- Configuração avançada do ambiente;
+- Compilação de LaTeX dentro da própria plataforma;
+- Execução de código LaTeX no servidor;
+- Criação de um instalador próprio.

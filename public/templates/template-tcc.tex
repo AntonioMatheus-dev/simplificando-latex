@@ -1,0 +1,185 @@
+% ============================================================
+% Template para Trabalho de Conclusão de Curso (TCC)
+% Formatação conforme normas ABNT
+% ============================================================
+\documentclass[12pt,a4paper]{report}
+
+% ------------------------------------------------------------
+% Pacotes necessários
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{marginparskip}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+% ------------------------------------------------------------
+% Configurações de layout (ABNT)
+% ------------------------------------------------------------
+\geometry{
+  left=3cm,
+  right=2cm,
+  top=3cm,
+  bottom=2cm
+}
+
+\onehalfspacing
+
+% ------------------------------------------------------------
+% Dados do trabalho (substitua pelos seus dados)
+% ------------------------------------------------------------
+\title{Título do Trabalho de Conclusão de Curso}
+\author{Nome do Autor}
+\date{\today}
+
+% ============================================================
+\begin{document}
+
+% ------------------------------------------------------------
+% Capa
+% ------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  
+  {\Large Universidade Exemplo}\\[0.5cm]
+  {\large Campus Exemplo}\\[2cm]
+  
+  {\LARGE\bfseries Título do Trabalho}\\[2cm]
+  
+  {\large Nome do Autor}\\[3cm]
+  
+  {\large Cidade -- UF}\\[0.5cm]
+  {\large \the\year}
+  
+\end{titlepage}
+
+% ------------------------------------------------------------
+% Folha de rosto
+% ------------------------------------------------------------
+\newpage
+\begin{center}
+  \vspace*{2cm}
+  {\large\bfseries Título do Trabalho}\\[1cm]
+  {\large Nome do Autor}\\[3cm]
+  {\large Trabalho apresentado como requisito para obtenção do título de...}\\[2cm]
+  {\large Orientador(a): Prof(a). Nome do Orientador}\\[3cm]
+  {\large Cidade -- UF}\\[0.5cm]
+  {\large \the\year}
+\end{center}
+
+% ------------------------------------------------------------
+% Resumo
+% ------------------------------------------------------------
+\newpage
+\chapter*{Resumo}
+\addcontentsline{toc}{chapter}{Resumo}
+
+% Escreva seu resumo aqui. O resumo deve conter entre 150 e 250 palavras,
+% destacando o objetivo, metodologia, resultados e conclusões do trabalho.
+
+Resumo do trabalho aqui.
+
+% ------------------------------------------------------------
+% Abstract (resumo em inglês)
+% ------------------------------------------------------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+% Write your abstract here. The abstract should contain between 150 and 250 words.
+
+Abstract of the work here.
+
+% ------------------------------------------------------------
+% Sumário (gerado automaticamente)
+% ------------------------------------------------------------
+\tableofcontents
+
+% ------------------------------------------------------------
+% Lista de figuras (opcional)
+% ------------------------------------------------------------
+%\listoffigures
+
+% ------------------------------------------------------------
+% Lista de tabelas (opcional)
+% ------------------------------------------------------------
+%\listoftables
+
+% ------------------------------------------------------------
+% Introdução
+% ------------------------------------------------------------
+\chapter{Introdução}
+
+% Apresente o tema, justifique a escolha, delimite o problema
+% e estabeleça os objetivos da pesquisa.
+
+\section{Contextualização}
+% Contexto do tema abordado.
+
+\section{Problema}
+% Problema de pesquisa que o trabalho busca resolver.
+
+\section{Objetivos}
+\subsection{Objetivo Geral}
+% Objetivo geral do trabalho.
+
+\subsection{Objetivos Específicos}
+% Objetivos específicos.
+
+% ------------------------------------------------------------
+% Referencial Teórico / Revisão de Literatura
+% ------------------------------------------------------------
+\chapter{Referencial Teórico}
+
+% Apresente os fundamentos teóricos, conceitos e autores
+% que embasam seu trabalho.
+
+% ------------------------------------------------------------
+% Metodologia
+% ------------------------------------------------------------
+\chapter{Metodologia}
+
+% Descreva os procedimentos metodológicos adotados:
+% tipo de pesquisa, sujeitos, instrumentos, análise de dados.
+
+% ------------------------------------------------------------
+% Resultados e Discussão
+% ------------------------------------------------------------
+\chapter{Resultados e Discussão}
+
+% Apresente os resultados obtidos e discuta-os à luz
+% do referencial teórico.
+
+% ------------------------------------------------------------
+% Considerações Finais
+% ------------------------------------------------------------
+\chapter{Considerações Finais}
+
+% Retome os objetivos, apresente as conclusões,
+% sugira trabalhos futuros.
+
+% ------------------------------------------------------------
+% Referências
+% ------------------------------------------------------------
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+
+% ------------------------------------------------------------
+% Anexos (opcional)
+% ------------------------------------------------------------
+%\chapter*{Anexos}
+%\addcontentsline{toc}{chapter}{Anexos}
+
+% ------------------------------------------------------------
+% Apêndices (opcional)
+% ------------------------------------------------------------
+%\chapter*{Apêndices}
+%\addcontentsline{toc}{chapter}{Apêndices}
+
+\end{document}

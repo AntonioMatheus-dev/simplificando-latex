@@ -1,12 +1,17 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { searchIndexPlugin } from './src/integrations/search-index';
 
-// https://astro.build/config
 export default defineConfig({
-  site: 'https://example.com',
-  integrations: [mdx(), sitemap()],
-  output: 'static',
+  site: 'https://simplificando-latex.example.com',
+  integrations: [mdx(), sitemap(), searchIndexPlugin()],
+  markdown: {
+    shikiConfig: {
+      theme: 'github-dark',
+      langs: ['latex', 'tex'],
+    },
+  },
   vite: {
     resolve: {
       alias: {

@@ -1,0 +1,283 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import ProgressSidebar from '@/components/navigation/ProgressSidebar.astro';
+import { extractHeadings } from '@/utils/headings';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export async function getStaticPaths() {
+  const templates = await getCollection('templates');
+
+  return templates.map((template) => ({
+    params: { slug: template.id },
+    props: { template },
+  }));
+}
+
+const { template } = Astro.props;
+const { Content } = await render(template);
+
+const markdownPath = path.resolve(__dirname, `../../../../content/templates/${template.id}.md`);
+let headings: { id: string; text: string; level: number }[] = [];
+
+try {
+  const markdownContent = fs.readFileSync(markdownPath, 'utf-8');
+  headings = extractHeadings(markdownContent);
+} catch {
+  headings = [];
+}
+
+const topicLabels: Record<string, string> = {
+  estrutura: 'Estrutura',
+  formatacao: 'Formatação',
+  imagens: 'Imagens',
+  tabelas: 'Tabelas',
+  equacoes: 'Equações',
+  citacoes: 'Citações',
+  referencias: 'Referências',
+  'normas-abnt': 'Normas ABNT',
+  erros: 'Erros',
+  'instalacao-configuracao': 'Instalação e Configuração',
+};
+
+const tipoTrabalhoLabels: Record<string, string> = {
+  tcc: 'TCC',
+  artigo: 'Artigo',
+  'trabalho-disciplina': 'Trabalho de Disciplina',
+  relatorio: 'Relatório',
+  apresentacao: 'Apresentação',
+  geral: 'Geral',
+};
+
+const dificuldadeLabels: Record<string, string> = {
+  basico: 'Básico',
+  intermediario: 'Intermediário',
+  avancado: 'Avançado',
+};
+
+const downloadUrl = template.data.arquivo
+  ? `/templates/${template.data.arquivo}`
+  : null;
+---
+
+<BaseLayout title={`${template.data.titulo} - Simplificando LaTeX`}>
+  <ProgressSidebar headings={headings} slot="progress" />
+  <main>
+    <nav class="breadcrumb">
+      <a href="/templates">Templates</a>
+      <span>/</span>
+      <span>{template.data.titulo}</span>
+    </nav>
+
+    <article class="template-content">
+      <header class="template-header">
+        <div class="template-meta">
+          <span class="meta-badge type">Template</span>
+          {template.data.tipoTrabalho && (
+            <span class="meta-badge worktype">{tipoTrabalhoLabels[template.data.tipoTrabalho] || template.data.tipoTrabalho}</span>
+          )}
+          <span class="meta-badge topic">{topicLabels[template.data.topico] || template.data.topico}</span>
+          {template.data.dificuldade && (
+            <span class="meta-badge difficulty">{dificuldadeLabels[template.data.dificuldade] || template.data.dificuldade}</span>
+          )}
+        </div>
+        <h1>{template.data.titulo}</h1>
+        <p class="description">{template.data.descricao}</p>
+
+        {downloadUrl && (
+          <a href={downloadUrl} download class="download-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Baixar template .tex
+          </a>
+        )}
+      </header>
+
+      <div class="template-body">
+        <Content />
+      </div>
+
+      {template.data.tags && template.data.tags.length > 0 && (
+        <footer class="template-tags">
+          <h3>Tags</h3>
+          <div class="tags-list">
+            {template.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </footer>
+      )}
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  .breadcrumb a {
+    color: #3b82f6;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .template-content {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    border: 1px solid #e4e4e7;
+  }
+
+  .template-header {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #e4e4e7;
+  }
+
+  .template-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .meta-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  .meta-badge.type {
+    background-color: #fce7f3;
+    color: #9d174d;
+  }
+
+  .meta-badge.worktype {
+    background-color: #dbeafe;
+    color: #1e40af;
+  }
+
+  .meta-badge.topic {
+    background-color: #e0e7ff;
+    color: #3730a3;
+  }
+
+  .meta-badge.difficulty {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+    color: #333;
+    line-height: 1.2;
+  }
+
+  .description {
+    font-size: 1.125rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .download-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+
+  .download-button:hover {
+    background-color: #2563eb;
+  }
+
+  .template-body {
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .template-body :global(h2) {
+    font-size: 1.5rem;
+    margin: 2rem 0 1rem 0;
+    color: #333;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e4e4e7;
+  }
+
+  .template-body :global(h3) {
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.75rem 0;
+    color: #444;
+  }
+
+  .template-body :global(p) {
+    margin-bottom: 1rem;
+  }
+
+  .template-body :global(ul),
+  .template-body :global(ol) {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .template-body :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+.template-tags {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e4e4e7;
+  }
+
+  .template-tags h3 {
+    font-size: 0.9rem;
+    margin: 0 0 0.75rem 0;
+    color: #555;
+  }
+
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    background-color: #f4f4f5;
+    border-radius: 1rem;
+    color: #666;
+  }
+</style>

@@ -1,0 +1,212 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const topicos = [
+    { slug: 'estrutura', label: 'Estrutura' },
+    { slug: 'formatacao', label: 'Formatação' },
+    { slug: 'imagens', label: 'Imagens' },
+    { slug: 'tabelas', label: 'Tabelas' },
+    { slug: 'equacoes', label: 'Equações' },
+    { slug: 'citacoes', label: 'Citações' },
+    { slug: 'referencias', label: 'Referências' },
+    { slug: 'normas-abnt', label: 'Normas ABNT' },
+    { slug: 'erros', label: 'Erros' },
+    { slug: 'instalacao-configuracao', label: 'Instalação e Configuração' },
+  ];
+
+  return topicos.map((topico) => ({
+    params: { slug: topico.slug },
+    props: { topico },
+  }));
+}
+
+const { topico } = Astro.props;
+
+const todasCollections = await Promise.all([
+  getCollection('tutoriais'),
+  getCollection('roteiros'),
+  getCollection('exemplos'),
+  getCollection('templates'),
+  getCollection('erros'),
+]);
+
+const todosConteudos = todasCollections.flat();
+
+const conteudosDoTopico = todosConteudos
+  .filter((c) => c.data.topico === topico.slug)
+  .sort((a, b) => a.data.titulo.localeCompare(b.data.titulo));
+
+function getTipoLabel(tipo: string): string {
+  const labels: Record<string, string> = {
+    tutorial: 'Tutorial',
+    roteiro: 'Roteiro',
+    exemplo: 'Exemplo',
+    template: 'Template',
+    erro: 'Erro',
+  };
+  return labels[tipo] || tipo;
+}
+
+function getDificuldadeLabel(dificuldade: string): string {
+  const labels: Record<string, string> = {
+    basico: 'Básico',
+    intermediario: 'Intermediário',
+    avancado: 'Avançado',
+  };
+  return labels[dificuldade] || dificuldade;
+}
+
+function getCollectionPath(tipo: string): string {
+  const paths: Record<string, string> = {
+    tutorial: 'tutoriais',
+    roteiro: 'roteiros',
+    exemplo: 'exemplos',
+    template: 'templates',
+    erro: 'erros',
+  };
+  return paths[tipo] || tipo;
+}
+---
+
+<BaseLayout title={`${topico.label} - Simplificando LaTeX`}>
+  <main>
+    <nav class="breadcrumb">
+      <a href="/topicos">Tópicos</a>
+      <span>/</span>
+      <span>{topico.label}</span>
+    </nav>
+
+    <h1>{topico.label}</h1>
+    <p>{conteudosDoTopico.length} {conteudosDoTopico.length === 1 ? 'conteúdo encontrado' : 'conteúdos encontrados'}</p>
+
+    {conteudosDoTopico.length === 0 ? (
+      <p class="empty-message">Nenhum conteúdo disponível para este tópico ainda.</p>
+    ) : (
+      <div class="contents-list">
+        {conteudosDoTopico.map((conteudo) => (
+          <a
+            href={`/${getCollectionPath(conteudo.data.tipo)}/${conteudo.id}`}
+            class="content-card"
+          >
+            <div class="content-header">
+              <span class="content-type">{getTipoLabel(conteudo.data.tipo)}</span>
+              {conteudo.data.dificuldade && (
+                <span class="content-difficulty">
+                  {getDificuldadeLabel(conteudo.data.dificuldade)}
+                </span>
+              )}
+            </div>
+            <h2>{conteudo.data.titulo}</h2>
+            <p>{conteudo.data.descricao}</p>
+          </a>
+        ))}
+      </div>
+    )}
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  .breadcrumb a {
+    color: #3b82f6;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  > p {
+    font-size: 1.125rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .empty-message {
+    color: #999;
+    font-style: italic;
+  }
+
+  .contents-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .content-card {
+    display: block;
+    background: white;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .content-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.1);
+  }
+
+  .content-header {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .content-type {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    background-color: #dbeafe;
+    color: #1e40af;
+    text-transform: uppercase;
+  }
+
+  .content-difficulty {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    background-color: #d1fae5;
+    color: #065f46;
+    text-transform: uppercase;
+  }
+
+  .content-card h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem 0;
+    color: #333;
+  }
+
+  .content-card p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+</style>

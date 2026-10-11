@@ -1,76 +1,149 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import TemplateCard from '@/components/content/TemplateCard.astro';
+import { getCollection } from 'astro:content';
+
+const templates = await getCollection('templates');
+
+const topicLabels: Record<string, string> = {
+  estrutura: 'Estrutura',
+  formatacao: 'Formatação',
+  imagens: 'Imagens',
+  tabelas: 'Tabelas',
+  equacoes: 'Equações',
+  citacoes: 'Citações',
+  referencias: 'Referências',
+  'normas-abnt': 'Normas ABNT',
+  erros: 'Erros',
+  'instalacao-configuracao': 'Instalação e Configuração',
+};
+
+const tipoTrabalhoLabels: Record<string, string> = {
+  tcc: 'TCC',
+  artigo: 'Artigo',
+  'trabalho-disciplina': 'Trabalho de Disciplina',
+  relatorio: 'Relatório',
+  apresentacao: 'Apresentação',
+  geral: 'Geral',
+};
 ---
 
 <BaseLayout title="Templates - Simplificando LaTeX">
-  <main>
-    <h1>Templates</h1>
-    <p>Baixe nossos templates prontos para usar em seus projetos LaTeX.</p>
+  <main class="page-list">
+    <header class="page-header">
+      <h1>Templates</h1>
+      <p>Baixe nossos templates prontos para usar em seus projetos LaTeX.</p>
+    </header>
 
-    <div class="templates-grid">
-      <TemplateCard
-        title="Artigo Científico"
-        description="Template completo para artigos científicos com formatação de revista."
-        category="Artigos"
-        downloadUrl="/downloads/template-artigo.zip"
-      />
-      <TemplateCard
-        title="Tese/Dissertação"
-        description="Template para trabalhos acadêmicos com todas as seções necessárias."
-        category="Acadêmico"
-        downloadUrl="/downloads/template-tese.zip"
-      />
-      <TemplateCard
-        title="Apresentação Beamer"
-        description="Template de apresentação profissional com tema customizável."
-        category="Apresentações"
-        downloadUrl="/downloads/template-beamer.zip"
-      />
-      <TemplateCard
-        title="Relatório Técnico"
-        description="Template para relatórios técnicos e documentação de projetos."
-        category="Técnico"
-        downloadUrl="/downloads/template-relatorio.zip"
-      />
-      <TemplateCard
-        title="Livro"
-        description="Template para publicação de livros com suporte a múltiplos capítulos."
-        category="Publicações"
-        downloadUrl="/downloads/template-livro.zip"
-      />
-      <TemplateCard
-        title="Poster Acadêmico"
-        description="Template para posters de conferências e seminários."
-        category="Posters"
-        downloadUrl="/downloads/template-poster.zip"
-      />
-    </div>
+    {templates.length === 0 ? (
+      <p class="empty-message">Nenhum template disponível ainda.</p>
+    ) : (
+      <div class="templates-grid">
+        {templates.map((template) => (
+          <a href={`/templates/${template.id}`} class="template-card">
+            <div class="template-meta">
+              {template.data.tipoTrabalho && (
+                <span class="meta-badge">{tipoTrabalhoLabels[template.data.tipoTrabalho] || template.data.tipoTrabalho}</span>
+              )}
+              <span class="meta-topic">{topicLabels[template.data.topico] || template.data.topico}</span>
+            </div>
+            <h2>{template.data.titulo}</h2>
+            <p>{template.data.descricao}</p>
+            {template.data.arquivo && (
+              <span class="download-hint">Clique para baixar .tex</span>
+            )}
+          </a>
+        ))}
+      </div>
+    )}
   </main>
 </BaseLayout>
 
 <style>
-  main {
-    max-width: 1200px;
+  .page-list {
+    max-width: 900px;
     margin: 0 auto;
-    padding: 2rem 1rem;
   }
 
-  h1 {
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-header h1 {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
     color: #333;
   }
 
-  > p {
+  .page-header p {
     font-size: 1.125rem;
     color: #666;
-    margin-bottom: 2rem;
+    margin: 0;
+  }
+
+  .empty-message {
+    color: #999;
+    font-style: italic;
   }
 
   .templates-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 1.5rem;
+  }
+
+  .template-card {
+    display: block;
+    background: white;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .template-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.1);
+  }
+
+  .template-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .meta-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #fce7f3;
+    color: #9d174d;
+    text-transform: uppercase;
+  }
+
+  .meta-topic {
+    font-size: 0.7rem;
+    color: #666;
+  }
+
+  .template-card h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem 0;
+    color: #333;
+  }
+
+  .template-card p {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.5;
+  }
+
+  .download-hint {
+    font-size: 0.8rem;
+    color: #3b82f6;
+    font-weight: 500;
   }
 </style>
