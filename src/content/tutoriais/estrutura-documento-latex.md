@@ -1,65 +1,90 @@
 ---
 titulo: "Estrutura Básica de um Documento LaTeX"
-descricao: "Aprenda a estrutura fundamental de um documento LaTeX, desde a declaração do tipo de documento até o fechamento."
+descricao: "Aprenda a organizar um documento LaTeX, compreender o preâmbulo e o corpo e gerar seu primeiro PDF."
 tipo: "tutorial"
 topico: "estrutura"
 dificuldade: "basico"
 etapa: "iniciacao"
-tags: ["estrutura", "documentclass", "preambulo", "begin", "end"]
+preRequisitos:
+  - "Conhecer os conceitos introdutórios do LaTeX"
+tags:
+  - estrutura
+  - documentclass
+  - preambulo
+  - begin
+  - end
 ---
 
 ## Objetivo de aprendizagem
 
-Ao final deste tutorial, você será capaz de criar um documento LaTeX com a estrutura correta, incluindo preâmbulo e corpo do documento.
+Ao final deste tutorial, você será capaz de criar um documento LaTeX básico, identificar suas partes principais e gerar um arquivo PDF.
 
 ## Pré-requisitos
 
-- LaTeX instalado (veja o Guia de Instalação)
-- Um editor LaTeX (Bloco de Notas, TeXstudio, VS Code, etc.)
+- Ter um editor de texto ou editor LaTeX disponível.
+- Ter uma distribuição LaTeX instalada, caso deseje compilar o documento localmente. Consulte o [Guia de Instalação](../tutoriais/guia-instalacao-latex), se necessário.
 
-## Introdução
+## 1. Entendendo a estrutura de um documento
 
-Todo documento LaTeX possui uma estrutura padrão com duas partes principais: o **preâmbulo** (configurações) e o **corpo** (conteúdo). Entender essa estrutura é o primeiro passo para usar o LaTeX com eficiência.
+Um documento LaTeX é organizado em duas partes principais:
 
-## Passo 1 — Criando o arquivo
+- **Preâmbulo:** contém a declaração da classe do documento, os pacotes e as configurações gerais.
+- **Corpo:** contém o conteúdo que aparecerá no documento final, como títulos, parágrafos, seções, imagens e equações.
 
-1. Crie um novo arquivo `.tex` (ex: `documento.tex`)
-2. Abra no editor de sua escolha
+Essa separação facilita a organização e a manutenção do arquivo.
 
-## Passo 2 — Declarando o tipo de documento
+## 2. Declarando a classe do documento
 
-A primeira linha sempre declara o tipo de documento:
+Todo documento LaTeX começa com uma declaração de classe. Por exemplo:
 
 ```latex
 \documentclass[12pt,a4paper]{article}
 ```
 
-**Explicação dos comandos:**
-- `\documentclass` — declara o tipo de documento
-- `[12pt,a4paper]` — opções: tamanho da fonte e formato do papel
-- `{article}` — tipo de documento (article, report, book)
+Nessa declaração:
 
-## Passo 3 — O preâmbulo
+- `\documentclass` define a classe do documento.
+- `12pt` indica o tamanho-base da fonte.
+- `a4paper` define o formato do papel.
+- `article` seleciona a classe utilizada.
 
-Após `\documentclass`, inclua os pacotes necessários:
+Algumas classes comuns são:
+
+| Classe | Uso típico |
+|---|---|
+| `article` | Artigos, textos curtos e trabalhos simples |
+| `report` | Relatórios e documentos mais extensos |
+| `book` | Livros e documentos organizados em capítulos |
+
+A escolha da classe influencia a organização e a formatação padrão do documento. Ela não garante, por si só, que o texto esteja de acordo com normas acadêmicas específicas.
+
+## 3. Configurando o preâmbulo
+
+O preâmbulo começa depois de `\documentclass` e termina antes de `\begin{document}`. É nele que adicionamos pacotes e configurações.
+
+Veja um exemplo:
 
 ```latex
-\usepackage[utf8]{inputenc}
+\documentclass[12pt,a4paper]{article}
+
 \usepackage[T1]{fontenc}
-\usepackage{babel}
+\usepackage[brazil]{babel}
 \usepackage{graphicx}
 ```
 
-**Explicação:**
-- `\usepackage` — carrega pacotes que adicionam funcionalidades
-- `inputenc` com `utf8` — permite acentos e caracteres especiais
-- `fontenc` — configura a codificação de fontes
-- `babel` — suporte a idiomas (português)
-- `graphicx` — permite incluir imagens
+Os comandos utilizados são:
 
-## Passo 4 — O corpo do documento
+- `\usepackage[T1]{fontenc}` configura a codificação das fontes utilizadas pelo pdfLaTeX.
+- `\usepackage[brazil]{babel}` configura convenções linguísticas do português do Brasil, como nomes de elementos e hifenização.
+- `\usepackage{graphicx}` permite inserir e dimensionar imagens.
 
-Todo o conteúdo vai entre `\begin{document}` e `\end{document}`:
+Materiais mais antigos podem apresentar `\usepackage[utf8]{inputenc}`. Em distribuições LaTeX modernas, o UTF-8 normalmente já é o padrão para entrada de texto, portanto esse pacote costuma ser desnecessário. Em ambientes antigos, a configuração pode depender da distribuição e do compilador.
+
+**Atenção:** os pacotes devem ser carregados no preâmbulo, antes de `\begin{document}`.
+
+## 4. Escrevendo o corpo do documento
+
+O corpo começa com `\begin{document}` e termina com `\end{document}`. É nessa região que escrevemos o conteúdo principal.
 
 ```latex
 \begin{document}
@@ -72,39 +97,40 @@ Todo o conteúdo vai entre `\begin{document}` e `\end{document}`:
 \section{Introdução}
 Este é o conteúdo do meu documento.
 
+\section{Desenvolvimento}
+Aqui apresento as principais informações.
+
 \end{document}
 ```
 
-**Explicação:**
-- `\begin{document}` — início do conteúdo
-- `\title`, `\author`, `\date` — metadados do documento
-- `\maketitle` — gera o título com os metadados
-- `\section{...}` — cria uma seção
-- `\end{document}` — fim do conteúdo (tudo após isso é ignorado)
+Entenda os comandos:
 
-## Passo 5 — Compilando
+- `\begin{document}` inicia o corpo do documento.
+- `\title{...}` define o título.
+- `\author{...}` informa a autoria.
+- `\date{\today}` utiliza a data atual.
+- `\maketitle` gera o bloco de título.
+- `\section{...}` cria uma seção.
+- `\end{document}` encerra o documento.
 
-No Prompt de Comando:
+Os comandos `\title`, `\author` e `\date` definem as informações do título. O comando `\maketitle` é o responsável por exibi-las.
 
-```bash
-pdflatex documento.tex
-```
+## 5. Documento completo
 
-O arquivo `documento.pdf` será gerado.
-
-## Documento completo
+Crie um arquivo chamado `documento.tex` e copie o exemplo abaixo:
 
 ```latex
 \documentclass[12pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{babel}
 
-\begin{document}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
 
 \title{Meu Primeiro Documento}
 \author{Seu Nome}
 \date{\today}
+
+\begin{document}
+
 \maketitle
 
 \section{Introdução}
@@ -114,18 +140,53 @@ Bem-vindo ao mundo do \LaTeX!
 Este documento demonstra a estrutura básica.
 
 \section{Conclusão}
-Você já sabe criar um documento básico.
+Este é o encerramento do documento de exemplo.
 
 \end{document}
 ```
 
-## Resultado esperado
+Observe que as informações do título estão definidas no preâmbulo, enquanto `\maketitle` aparece dentro do corpo.
 
-Um PDF com título, autor, data e três seções de conteúdo.
+## 6. Compilando o documento
 
-## Exercício prático
+Se você tiver uma distribuição LaTeX instalada, abra o terminal na pasta em que salvou `documento.tex` e execute:
 
-Crie um documento com:
-- Tipo `report` em vez de `article`
-- Título "Meu Primeiro Relatório"
-- Duas seções: "Objetivo" e "Resultado"
+```bash
+pdflatex documento.tex
+```
+
+Se a compilação terminar corretamente, será gerado o arquivo `documento.pdf` na mesma pasta.
+
+Você também pode compilar utilizando a opção correspondente do seu editor LaTeX. Os nomes e a localização dos comandos variam conforme o programa.
+
+## 7. Erros comuns
+
+- **Esquecer `\begin{document}`:** o documento não terá a estrutura necessária para compilar.
+- **Esquecer `\end{document}`:** o arquivo ficará incompleto e poderá gerar erros.
+- **Colocar `\usepackage` depois de `\begin{document}`:** os pacotes devem ser carregados no preâmbulo.
+- **Esquecer as chaves de um comando:** comandos como `\title{Meu Documento}` precisam dos argumentos corretamente delimitados.
+- **Executar a compilação na pasta errada:** o terminal precisa localizar o arquivo `.tex`, ou você deve informar seu caminho.
+
+## 8. Exercício prático
+
+Crie uma segunda versão do documento com as seguintes alterações:
+
+1. Troque a classe `article` por `report`.
+2. Altere o título para `Meu Primeiro Relatório`.
+3. Informe seu nome no campo de autoria.
+4. Crie duas seções chamadas `Objetivo` e `Resultado`.
+5. Escreva pelo menos um parágrafo em cada seção.
+6. Compile o arquivo e abra o PDF gerado.
+
+### Checklist de verificação
+
+- [ ] O arquivo começa com `\documentclass`.
+- [ ] Os pacotes estão no preâmbulo.
+- [ ] O conteúdo está entre `\begin{document}` e `\end{document}`.
+- [ ] O título e a autoria aparecem no PDF.
+- [ ] As duas seções estão presentes.
+- [ ] O PDF foi gerado sem erros de compilação.
+
+## Próximos passos
+
+Depois de compreender a estrutura básica, avance para o tutorial sobre seções e capítulos para aprender a organizar documentos maiores.
