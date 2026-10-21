@@ -13,8 +13,6 @@ tags:
   - compilacao
 ---
 
-# Introdução ao LaTeX
-
 ## Objetivos de aprendizagem
 
 Ao concluir este tutorial, você será capaz de:
@@ -23,15 +21,17 @@ Ao concluir este tutorial, você será capaz de:
 - reconhecer as partes fundamentais de um documento;
 - diferenciar o arquivo-fonte do documento PDF produzido;
 - criar a estrutura de um documento simples;
-- identificar o próximo passo para continuar aprendendo.
+- identificar os próximos passos para continuar aprendendo.
 
 ## 1. O que é LaTeX?
 
-LaTeX é um sistema de preparação de documentos baseado em comandos. Em vez de definir manualmente a aparência de cada parágrafo, título ou equação, você escreve o conteúdo e indica sua estrutura usando comandos e ambientes.
+LaTeX é um sistema de preparação de documentos baseado em comandos. Em vez de definir manualmente a aparência de cada parágrafo, título ou equação, você escreve o conteúdo e indica sua estrutura utilizando comandos e ambientes.
 
 O sistema processa essas instruções para produzir um documento formatado. Ele é especialmente útil em contextos acadêmicos e científicos, nos quais é comum trabalhar com seções, referências, tabelas, figuras e expressões matemáticas.
 
-O LaTeX não é um editor visual como um processador de texto tradicional. Normalmente, você escreve um arquivo de texto com comandos e depois o processa usando uma distribuição TeX e uma ferramenta de edição ou compilação.
+Diferentemente de um editor visual tradicional, no qual grande parte da formatação é aplicada diretamente à página, no LaTeX você normalmente escreve um arquivo de texto com comandos e depois o processa utilizando ferramentas compatíveis.
+
+Essa separação entre conteúdo e apresentação facilita a organização de documentos extensos e permite manter padrões de formatação consistentes.
 
 ## 2. Como funciona a produção de um documento?
 
@@ -41,11 +41,11 @@ O fluxo básico de trabalho é:
 2. Processar esse arquivo com uma ferramenta compatível com LaTeX.
 3. Verificar o resultado produzido, normalmente um PDF.
 4. Corrigir eventuais erros e ajustar o documento.
-5. Repetir o processamento até obter o resultado desejado.
+5. Processar o arquivo novamente para atualizar o resultado.
 
-O arquivo `.tex` contém o código-fonte. O PDF é o documento gerado a partir desse código.
+O arquivo `.tex` contém o código-fonte, isto é, as instruções utilizadas para produzir o documento. O PDF é um dos resultados possíveis desse processamento.
 
-É importante distinguir essas duas coisas: editar o arquivo-fonte não modifica automaticamente um PDF já produzido. Para visualizar as alterações, é necessário processar o arquivo novamente.
+É importante distinguir essas duas coisas: editar o arquivo-fonte não modifica automaticamente um PDF que já foi gerado. Para visualizar as alterações, é necessário processar o arquivo novamente.
 
 ## 3. Seu primeiro documento
 
@@ -68,19 +68,19 @@ Salve o conteúdo em um arquivo chamado `primeiro-documento.tex`.
 ### Entendendo o código
 
 - `\documentclass{article}` define a classe do documento. A classe `article` é adequada para textos curtos, artigos e documentos organizados em seções.
-- `\begin{document}` marca o início do conteúdo que será apresentado no documento.
+- `\begin{document}` marca o início do conteúdo do documento.
 - `Olá, mundo!` é um trecho de texto comum.
 - `\end{document}` indica o fim do documento.
 
 As linhas que começam com uma barra invertida geralmente contêm comandos. As chaves delimitam argumentos de muitos desses comandos.
 
-As linhas em branco podem ser usadas para separar parágrafos no código-fonte. Isso ajuda a organizar o texto e facilita sua leitura.
+As linhas em branco no código-fonte podem ser utilizadas para separar parágrafos. Isso ajuda a organizar o texto e facilita a leitura do arquivo.
 
 ## 4. O que é o preâmbulo?
 
 O trecho que aparece antes de `\begin{document}` é chamado de **preâmbulo**.
 
-É nele que você define a classe do documento, carrega pacotes e configura aspectos que serão usados no restante do arquivo.
+É nele que você define a classe do documento, carrega pacotes e configura aspectos que serão utilizados no restante do arquivo.
 
 Observe este exemplo:
 
@@ -97,7 +97,7 @@ também pode incluir imagens.
 \end{document}
 ```
 
-Nesse caso, `\usepackage{graphicx}` carrega um pacote utilizado para trabalhar com imagens.
+Nesse exemplo, `\usepackage{graphicx}` carrega um pacote utilizado para inserir e ajustar imagens.
 
 Você não precisa memorizar todos os pacotes no início. O mais importante agora é reconhecer a separação entre o preâmbulo e o corpo do documento.
 
@@ -105,7 +105,7 @@ Você não precisa memorizar todos os pacotes no início. O mais importante agor
 
 Para transformar `primeiro-documento.tex` em PDF, você precisa de um ambiente com suporte ao LaTeX.
 
-Esse ambiente pode incluir uma distribuição TeX e um editor ou ferramenta de compilação. A instalação e as opções disponíveis variam conforme o sistema operacional e a configuração utilizada.
+Esse ambiente pode incluir uma distribuição TeX e um editor ou uma ferramenta de compilação. A distribuição fornece os componentes necessários para processar o documento; o editor facilita a escrita e pode oferecer recursos para executar a compilação.
 
 Depois de configurar o ambiente:
 
@@ -113,8 +113,9 @@ Depois de configurar o ambiente:
 2. Execute o processamento usando uma ferramenta compatível com LaTeX.
 3. Consulte o PDF gerado.
 4. Se houver erros, leia as mensagens apresentadas e confira o código-fonte.
+5. Corrija o problema e processe o arquivo novamente.
 
-A plataforma Simplificando o LaTeX é voltada ao ensino e à orientação. Os exemplos devem ser processados em uma ferramenta externa compatível; o site não executa a compilação dos documentos.
+A plataforma Simplificando o LaTeX tem finalidade educativa. Os exemplos devem ser processados em uma ferramenta externa compatível; o site não executa a compilação dos documentos.
 
 ## 6. Erros comuns no início
 
@@ -124,27 +125,31 @@ Todo documento precisa de um `\begin{document}` correspondente a um `\end{docume
 
 ### Não fechar as chaves
 
-Comandos que recebem argumentos normalmente usam chaves. Por exemplo, `\documentclass{article}` precisa ter as duas chaves.
+Comandos que recebem argumentos normalmente utilizam chaves. Por exemplo, `\documentclass{article}` precisa ter as duas chaves.
 
 ### Confundir o arquivo-fonte com o resultado
 
-O arquivo `.tex` contém as instruções; o PDF é o resultado do processamento. Ambos têm funções diferentes.
+O arquivo `.tex` contém as instruções, enquanto o PDF é o documento gerado. Eles têm funções diferentes.
 
-### Esperar que todo texto seja interpretado como um comando
+### Confundir texto comum com comandos
 
-Palavras e frases comuns são escritas diretamente. A barra invertida é usada para iniciar comandos, como `\documentclass` e `\begin`.
+Palavras e frases comuns podem ser escritas diretamente no documento. A barra invertida inicia comandos como `\documentclass` e `\begin`.
+
+### Alterar o arquivo sem processá-lo novamente
+
+Depois de modificar o código-fonte, processe o arquivo outra vez para visualizar as mudanças no PDF.
 
 ## 7. Exercício prático
 
-Crie um documento chamado `apresentacao.tex` usando a estrutura apresentada neste tutorial.
+Crie um documento chamado `apresentacao.tex` utilizando a estrutura apresentada neste tutorial.
 
 Faça as seguintes alterações:
 
-1. Troque “Olá, mundo!” por seu próprio título ou frase de apresentação.
+1. Substitua “Olá, mundo!” por uma frase de apresentação.
 2. Acrescente um segundo parágrafo explicando o objetivo do documento.
 3. Salve o arquivo com a extensão `.tex`.
 4. Processe o arquivo em um ambiente com LaTeX.
-5. Confira o PDF produzido.
+5. Abra o PDF produzido e confira o resultado.
 
 ### Checklist de conclusão
 
@@ -158,11 +163,12 @@ Faça as seguintes alterações:
 
 Depois de compreender a estrutura mínima, continue nesta ordem:
 
-1. **Estrutura de documentos:** aprenda a organizar títulos, seções e capítulos.
-2. **Formatação de texto:** conheça comandos para negrito, itálico e outras necessidades de formatação.
-3. **Equações matemáticas:** aprenda a escrever expressões em modo matemático.
-4. **Imagens e tabelas:** descubra como inserir e organizar elementos no documento.
-5. **Citações e referências:** aprenda a documentar as fontes consultadas.
-6. **Normas acadêmicas:** avance para a preparação de trabalhos acadêmicos e a aplicação de orientações relacionadas à ABNT.
+1. **Estrutura básica de um documento:** aprenda a organizar o preâmbulo, o corpo e os principais elementos de um documento.
+2. **Seções e capítulos:** descubra como organizar títulos e níveis de conteúdo.
+3. **Formatação de texto:** conheça comandos para negrito, itálico e outros ajustes.
+4. **Equações matemáticas:** aprenda a escrever expressões em modo matemático.
+5. **Imagens e tabelas:** descubra como inserir e organizar elementos no documento.
+6. **Citações e referências:** aprenda a documentar as fontes consultadas.
+7. **Normas acadêmicas:** avance para a preparação de trabalhos acadêmicos de acordo com as orientações aplicáveis.
 
 O objetivo não é decorar todos os comandos de uma vez, mas entender a estrutura e aprender a consultar exemplos adequados para cada tarefa.

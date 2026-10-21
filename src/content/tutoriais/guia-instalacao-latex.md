@@ -1,204 +1,184 @@
 ---
 titulo: "Guia de Instalação do LaTeX no Windows e Linux"
-descricao: "Tutorial passo a passo para instalar e configurar um ambiente LaTeX no Windows ou Linux, verificando se a instalação está funcionando corretamente."
+descricao: "Aprenda a instalar uma distribuição LaTeX no Windows ou Linux, configurar o ambiente e verificar se a compilação de documentos está funcionando."
 tipo: "tutorial"
 topico: "instalacao-configuracao"
 dificuldade: "basico"
-preRequisitos: ["Computador com Windows ou Linux", "Conexão com a internet", "Espaço livre em disco para a instalação"]
-tags: ["instalacao", "latex", "miktex", "tex-live", "windows", "linux", "configuracao", "ambiente"]
+etapa: "iniciacao"
+preRequisitos:
+  - "Computador com Windows ou Linux"
+  - "Conexão com a internet"
+  - "Espaço livre em disco para a instalação"
+tags:
+  - instalacao
+  - latex
+  - miktex
+  - tex-live
+  - windows
+  - linux
+  - configuracao
+  - compilacao
 ---
 
-## Visão geral
+## Objetivo de aprendizagem
 
-Para utilizar o LaTeX, é necessário instalar uma **distribuição LaTeX**. A distribuição fornece os programas, pacotes e ferramentas necessários para transformar um arquivo `.tex` em um documento, normalmente um arquivo PDF.
+Ao final deste tutorial, você será capaz de instalar uma distribuição LaTeX, verificar se ela está funcionando e compilar um documento simples em PDF.
 
-Neste tutorial, serão apresentadas duas opções:
+## 1. Entendendo o que precisa ser instalado
 
-- **Windows:** MiKTeX
-- **Linux:** TeX Live
+Para criar documentos com LaTeX no computador, você precisa de uma **distribuição LaTeX**. Ela fornece os programas, pacotes e ferramentas necessários para transformar um arquivo `.tex` em um documento, normalmente um PDF.
 
-> **Importante:** LaTeX, distribuição LaTeX e editor são coisas diferentes.
->
-> - **LaTeX** é o sistema utilizado para produzir documentos.
-> - **MiKTeX** e **TeX Live** são distribuições que fornecem os programas e pacotes necessários para utilizar o LaTeX.
-> - **TeXstudio**, **VS Code** e outros são editores que facilitam a escrita dos arquivos `.tex`.
+É importante distinguir três conceitos:
 
-Ao final deste tutorial, você deverá conseguir criar e compilar um documento LaTeX simples.
+- **LaTeX:** sistema utilizado para preparar e formatar documentos.
+- **Distribuição LaTeX:** conjunto de programas e pacotes necessários para utilizar o LaTeX, como MiKTeX e TeX Live.
+- **Editor:** programa que facilita a escrita e a organização dos arquivos `.tex`, como TeXstudio ou Visual Studio Code.
 
-## Antes de começar
+Neste tutorial, utilizaremos o MiKTeX no Windows e a TeX Live no Linux. Existem outras opções, mas essas duas são suficientes para começar.
 
-Você precisará de:
+## 2. Antes de começar
 
-- Um computador com **Windows ou Linux**
-- Conexão com a internet
-- Espaço livre em disco para instalar a distribuição e seus pacotes
-- Permissão para instalar programas no computador
+Confira se você possui:
 
-Não é necessário instalar o LaTeX e um editor ao mesmo tempo. Primeiro vamos instalar e verificar a distribuição LaTeX. Depois você poderá escolher o editor de sua preferência.
+- Um computador com Windows ou Linux.
+- Conexão com a internet.
+- Espaço livre em disco, pois uma distribuição LaTeX pode ocupar vários gigabytes, dependendo dos pacotes instalados.
+- Permissão para instalar programas, quando necessária.
+
+**Importante:** os passos de instalação variam conforme o sistema operacional e a distribuição Linux. Se estiver usando um computador de uma instituição, talvez seja necessário solicitar autorização ao responsável pelo equipamento.
 
 # Instalação no Windows
 
-No Windows, este tutorial utiliza o **MiKTeX** como distribuição LaTeX.
+## 3. Instalando o MiKTeX
 
-## Pré-requisitos
+No Windows, utilizaremos o [MiKTeX](https://miktex.org/), uma distribuição LaTeX que permite instalar pacotes adicionais quando necessário.
 
-- Windows 10 ou posterior
-- Conexão com a internet
-- Espaço livre em disco
-- Permissão para instalar programas
+### Passo 1 — Baixar o instalador
 
-## Passo 1 — Download do MiKTeX
+1. Acesse o [site oficial do MiKTeX](https://miktex.org/download).
+2. Localize o instalador para Windows.
+3. Baixe a versão compatível com seu computador.
 
-Acesse o site oficial do MiKTeX e procure a opção de download para Windows.
+Baixe o instalador diretamente do site oficial para evitar arquivos de origem desconhecida.
 
-[Site oficial do MiKTeX](https://miktex.org/download?utm_source=chatgpt.com)
+### Passo 2 — Executar a instalação
 
-Baixe o instalador correspondente ao Windows.
+1. Abra o arquivo baixado.
+2. Leia e aceite os termos de licença, se concordar.
+3. Escolha entre uma instalação para seu usuário ou para todos os usuários, conforme as opções disponíveis e suas permissões.
+4. Mantenha o diretório padrão, caso não tenha um motivo específico para alterá-lo.
+5. Configure a instalação de pacotes ausentes. A opção de perguntar antes de instalar permite confirmar cada solicitação; a instalação automática também pode ser habilitada.
+6. Prossiga até a conclusão.
 
-## Passo 2 — Instalação
+Os nomes e a ordem das telas podem mudar conforme a versão do instalador.
 
-1. Execute o instalador baixado.
-2. Na tela de boas-vindas, avance para a próxima etapa.
-3. Aceite os termos de licença.
-4. Escolha a opção de instalação desejada.
-5. Mantenha o diretório padrão, caso não tenha um motivo específico para alterá-lo.
-6. Quando solicitado sobre a instalação automática de pacotes ausentes, permita que o MiKTeX instale os pacotes necessários automaticamente.
-7. Conclua a instalação.
+### Passo 3 — Atualizar o MiKTeX
 
-## Passo 3 — Atualização e configuração
+Após a instalação:
 
-Após a instalação, abra o **MiKTeX Console** pelo menu Iniciar.
+1. Abra o **MiKTeX Console** pelo menu Iniciar.
+2. Acesse a área de atualizações.
+3. Procure atualizações disponíveis.
+4. Instale as atualizações recomendadas.
 
-Utilize o MiKTeX Console para:
+Consulte também as instruções oficiais de [gerenciamento do MiKTeX Console](https://miktex.org/howto/miktex-console).
 
-- Verificar atualizações;
-- Atualizar os pacotes instalados;
-- Verificar o estado da instalação;
-- Ajustar configurações do MiKTeX quando necessário.
+### Passo 4 — Verificar a instalação
 
-É recomendável manter a distribuição atualizada.
+Abra o Prompt de Comando ou o PowerShell e execute:
 
-## Passo 4 — Verificação da instalação
-
-Abra o **Prompt de Comando** ou o **PowerShell** e execute:
-
-```bash
+```powershell
 pdflatex --version
 ```
 
-Se a instalação estiver funcionando, o terminal deverá apresentar informações sobre a versão do `pdfLaTeX`.
+Se a instalação estiver acessível pelo terminal, serão exibidas informações sobre a versão do programa.
 
-Se o comando não for reconhecido, consulte a seção [Problemas comuns](#problemas-comuns).
+Se aparecer uma mensagem indicando que o comando não foi reconhecido, consulte a seção [Problemas comuns](#problemas-comuns).
 
 # Instalação no Linux
 
-No Linux, uma das principais distribuições LaTeX utilizadas é a **TeX Live**.
+## 4. Instalando a TeX Live
 
-Diferentemente do Windows, o Linux possui diferentes distribuições, como Ubuntu, Debian, Fedora e Arch Linux. Por isso, a instalação da TeX Live normalmente é feita utilizando o gerenciador de pacotes do próprio sistema.
+A TeX Live é uma distribuição LaTeX utilizada em diferentes sistemas operacionais. No Linux, uma forma comum de instalá-la é pelo gerenciador de pacotes da própria distribuição.
 
-> **Importante:** os comandos abaixo são exemplos para algumas das principais distribuições Linux. Eles não representam todas as distribuições existentes.
+Os comandos a seguir são exemplos para sistemas específicos. Antes de executar qualquer comando, confirme qual distribuição Linux você utiliza.
 
-## Ubuntu e Debian
+### Ubuntu e Debian
 
-Em sistemas baseados em Ubuntu ou Debian, abra o terminal e execute:
+Abra o terminal e atualize a lista de pacotes:
 
 ```bash
 sudo apt update
 ```
 
-Depois, instale os principais pacotes necessários:
+Em seguida, instale um conjunto de pacotes adequado para começar:
 
 ```bash
-sudo apt install texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+sudo apt install texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-portuguese
 ```
 
-Para trabalhar com documentos em português, também pode ser útil instalar os pacotes de idioma:
+O comando instala componentes do LaTeX, pacotes adicionais, fontes e suporte ao português. O espaço ocupado pode ser considerável, e a quantidade instalada depende das dependências do sistema.
 
-```bash
-sudo apt install texlive-lang-portuguese
-```
+Durante a instalação, pode ser solicitada a senha do usuário. Ao digitá-la no terminal, os caracteres normalmente não aparecem na tela.
 
-Durante a instalação, o sistema poderá solicitar a senha do usuário.
-
-Após a conclusão, verifique a instalação:
+Quando o processo terminar, verifique a instalação:
 
 ```bash
 pdflatex --version
 ```
 
-Se o comando apresentar informações sobre o `pdfTeX` ou `TeX Live`, a instalação está disponível no sistema.
+### Fedora, Arch Linux e outras distribuições
 
-## Fedora
+Os nomes dos pacotes e os comandos variam entre distribuições e versões. Por isso, não é recomendável copiar comandos destinados ao Ubuntu ou Debian sem verificar sua compatibilidade.
 
-Em sistemas Fedora, a TeX Live pode ser instalada utilizando o gerenciador de pacotes `dnf`.
+Para continuar:
 
-Abra o terminal e execute:
+1. Identifique sua distribuição e versão.
+2. Consulte a documentação oficial do sistema.
+3. Procure pelos pacotes da TeX Live que fornecem o `pdflatex` e os componentes necessários para seus documentos.
+4. Instale os pacotes usando o gerenciador de pacotes recomendado pela distribuição.
+5. Execute `pdflatex --version` para verificar se o programa está disponível.
 
-```bash
-sudo dnf install texlive-scheme-medium
-```
+Você também pode consultar a [documentação oficial da TeX Live](https://tug.org/texlive/doc.html) e as informações sobre a [TeX Live nas distribuições Linux](https://tug.org/texlive/distro.html).
 
-Depois da instalação, verifique:
+**Atenção:** quando a TeX Live é instalada pelos repositórios do sistema, as atualizações normalmente são administradas pelo próprio gerenciador de pacotes da distribuição. Evite misturar métodos de instalação e atualização sem compreender as diferenças.
 
-```bash
-pdflatex --version
-```
+# Testando a instalação
 
-Caso seu projeto necessite de pacotes adicionais, eles poderão ser instalados posteriormente pelo gerenciador de pacotes do sistema.
+## 5. Criando um documento de teste
 
-## Arch Linux
+Depois de instalar a distribuição, vamos verificar se ela consegue compilar um arquivo LaTeX.
 
-Em sistemas baseados em Arch Linux, a instalação pode ser realizada utilizando o `pacman`.
+Crie uma pasta chamada `latex-teste`. Você pode criá-la pelo gerenciador de arquivos ou pelo terminal.
 
-Abra o terminal e execute:
-
-```bash
-sudo pacman -S texlive-basic texlive-latex texlive-latexextra
-```
-
-Para documentos em português, também pode ser necessário instalar os pacotes de idioma disponíveis para a distribuição.
-
-Depois, verifique:
+No Linux, por exemplo:
 
 ```bash
-pdflatex --version
+mkdir -p ~/latex-teste
+cd ~/latex-teste
 ```
 
-## Outras distribuições Linux
+No PowerShell do Windows, você pode utilizar:
 
-Existem diversas outras distribuições Linux e diferentes formas de instalar a TeX Live.
-
-Se sua distribuição não estiver apresentada neste tutorial, consulte a documentação oficial da distribuição ou da TeX Live para identificar os pacotes correspondentes.
-
-O objetivo deste tutorial não é apresentar todas as possibilidades de instalação do LaTeX no Linux, mas fornecer um caminho inicial para as distribuições mais comuns.
-
-# Verificando a instalação com um documento de teste
-
-Depois de instalar a distribuição LaTeX, é importante verificar se ela consegue realmente compilar um documento.
-
-Crie uma pasta para os testes. Por exemplo:
-
-- Windows: `C:\latex-teste`
-- Linux: `~/latex-teste`
-
-Dentro dessa pasta, crie um arquivo chamado:
-
-```text
-primeiro-documento.tex
+```powershell
+New-Item -ItemType Directory -Force "$HOME\latex-teste"
+Set-Location "$HOME\latex-teste"
 ```
 
-Adicione o seguinte conteúdo:
+Dentro dessa pasta, crie um arquivo chamado `primeiro-documento.tex` e adicione o conteúdo abaixo:
 
 ```latex
-\documentclass{article}
+\documentclass[12pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
-
-\begin{document}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
 
 \title{Meu Primeiro Documento}
 \author{Seu Nome}
 \date{\today}
+
+\begin{document}
 
 \maketitle
 
@@ -208,7 +188,7 @@ Este é meu primeiro documento em \LaTeX.
 
 \section{Matemática}
 
-A equação de Bhaskara é dada por:
+A fórmula de Bhaskara pode ser escrita como:
 
 \[
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
@@ -217,187 +197,109 @@ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 \end{document}
 ```
 
-> **Observação:** em distribuições LaTeX modernas, o UTF-8 já é tratado por padrão em muitos casos. O `inputenc` foi mantido neste exemplo por ser comum em materiais introdutórios.
+O exemplo utiliza o pacote `amsmath` para recursos matemáticos. Em distribuições modernas, não é necessário adicionar `inputenc` apenas para habilitar a entrada de texto UTF-8 na configuração usual com pdfLaTeX.
 
-## Compilando no Windows
+## 6. Compilando o documento no Windows
 
-Abra o Prompt de Comando ou PowerShell e navegue até a pasta:
+Se você estiver utilizando o PowerShell e tiver seguido o caminho indicado anteriormente, execute:
 
-```bash
-cd C:\latex-teste
-```
-
-Depois execute:
-
-```bash
+```powershell
 pdflatex primeiro-documento.tex
 ```
 
-Se tudo estiver correto, será criado o arquivo:
+Se o terminal não estiver na pasta do arquivo, navegue até ela antes de executar o comando.
 
-```text
-primeiro-documento.pdf
-```
+## 7. Compilando o documento no Linux
 
-## Compilando no Linux
-
-Abra o terminal e navegue até a pasta:
+Abra o terminal e entre na pasta de testes:
 
 ```bash
 cd ~/latex-teste
 ```
 
-Depois execute:
+Execute a compilação:
 
 ```bash
 pdflatex primeiro-documento.tex
 ```
 
-Se a compilação for concluída corretamente, será criado:
+Nos dois sistemas, se a compilação terminar corretamente, será criado o arquivo `primeiro-documento.pdf` na mesma pasta.
 
-```text
-primeiro-documento.pdf
-```
+Abra o PDF e confira se o título, os textos, as seções e a fórmula matemática aparecem corretamente.
 
-## O que aconteceu durante a compilação?
+## 8. Entendendo os arquivos gerados
 
-O arquivo `.tex` contém o código-fonte do documento.
+Durante a compilação, o LaTeX utiliza o conteúdo do arquivo `.tex` para produzir o PDF. Também podem ser gerados arquivos auxiliares, como:
 
-Quando você executa:
+- `.aux`: armazena informações auxiliares utilizadas durante a compilação.
+- `.log`: registra mensagens, avisos e erros do processo.
 
-```bash
-pdflatex primeiro-documento.tex
-```
-
-o `pdflatex` interpreta esse código e gera o documento final em PDF.
-
-Além do PDF, podem ser criados arquivos auxiliares, como:
-
-```text
-.aux
-.log
-```
-
-Esses arquivos são utilizados durante o processo de compilação.
+Esses arquivos são normais e podem ser úteis para investigar problemas. Não os confunda com o documento PDF final.
 
 # Problemas comuns
 
-## "O sistema não reconhece o comando pdflatex"
+## 9. O terminal não reconhece `pdflatex`
 
-Esse problema significa que o sistema não encontrou o programa `pdflatex`.
+Essa mensagem geralmente indica que o programa não foi encontrado pelo terminal.
 
-### Windows
+### No Windows
 
-Verifique se o MiKTeX foi instalado corretamente.
+1. Confirme se o MiKTeX foi instalado.
+2. Feche o terminal e abra uma nova janela.
+3. Execute novamente `pdflatex --version`.
+4. Se o erro continuar, consulte a configuração da instalação do MiKTeX e verifique se os executáveis estão acessíveis pelo `PATH`.
 
-Primeiro:
+### No Linux
 
-1. Feche o Prompt de Comando ou PowerShell.
-2. Abra uma nova janela do terminal.
-3. Execute novamente:
+1. Confirme se os pacotes necessários foram instalados.
+2. Verifique se o gerenciador de pacotes concluiu a instalação sem erros.
+3. Execute novamente `pdflatex --version`.
+4. Se o comando continuar indisponível, consulte a documentação da distribuição utilizada.
 
-```bash
-pdflatex --version
-```
+## 10. O LaTeX informa que um pacote está ausente
 
-Se o problema continuar, verifique a instalação e as configurações do MiKTeX.
+Uma mensagem de pacote ausente indica que o documento depende de um componente que não está disponível na instalação atual.
 
-### Linux
+- **MiKTeX:** verifique a configuração de instalação automática e utilize o MiKTeX Console para gerenciar pacotes e atualizações.
+- **TeX Live instalada pelo Linux:** procure o pacote correspondente no gerenciador de pacotes da distribuição e instale-o conforme a documentação do sistema.
 
-Verifique se a TeX Live foi instalada corretamente.
+Não instale arquivos de pacotes desconhecidos encontrados aleatoriamente na internet.
 
-Em sistemas baseados em Debian ou Ubuntu, por exemplo:
+## 11. O PDF não foi gerado
 
-```bash
-sudo apt update
-```
-
-e confirme se os pacotes necessários estão instalados.
-
-Depois execute novamente:
-
-```bash
-pdflatex --version
-```
-
-## "Missing package" ou pacote ausente
-
-Durante a compilação, o LaTeX pode informar que determinado pacote não está disponível.
-
-### Windows
-
-O MiKTeX pode instalar pacotes ausentes automaticamente quando essa opção está habilitada.
-
-Também é possível verificar e atualizar os pacotes pelo **MiKTeX Console**.
-
-### Linux
-
-No Linux, os pacotes normalmente são fornecidos pela instalação da TeX Live da distribuição.
-
-Se um pacote específico estiver ausente, procure pelo pacote correspondente utilizando o gerenciador de pacotes da sua distribuição.
-
-## O PDF não é gerado
-
-A ausência do PDF normalmente significa que ocorreu algum erro durante a compilação.
+Se o PDF não aparecer, examine as mensagens exibidas durante a compilação e o arquivo `.log`.
 
 Verifique:
 
-1. A mensagem apresentada pelo terminal.
-2. Se todas as chaves `{}` foram fechadas.
-3. Se todos os ambientes foram encerrados corretamente.
-4. Se os comandos LaTeX foram escritos corretamente.
+1. Se o arquivo `.tex` existe na pasta atual.
+2. Se os comandos foram escritos corretamente.
+3. Se todas as chaves `{}` estão fechadas.
+4. Se os ambientes iniciados com `\begin{...}` foram encerrados com `\end{...}`.
 5. Se os pacotes utilizados estão disponíveis.
+6. Se ocorreu algum erro antes da conclusão da compilação.
 
-O arquivo `.log` também pode conter informações detalhadas sobre o erro.
+Avisos nem sempre impedem a geração do PDF, mas erros de compilação precisam ser investigados.
 
-## Permissão negada
+## 12. Escolhendo um editor
 
-### Windows
-
-Verifique se sua conta possui permissão para instalar programas.
-
-Caso necessário, execute o instalador com privilégios administrativos.
-
-### Linux
-
-Alguns comandos de instalação precisam ser executados com `sudo`, por exemplo:
-
-```bash
-sudo apt install ...
-```
-
-ou:
-
-```bash
-sudo dnf install ...
-```
-
-O `sudo` permite executar o comando com as permissões necessárias para instalar pacotes no sistema.
-
-# Resultado esperado
-
-Após concluir este tutorial, você deverá:
-
-- Ter uma distribuição LaTeX instalada;
-- Conseguir executar `pdflatex --version`;
-- Conseguir criar um arquivo `.tex`;
-- Conseguir compilar um documento LaTeX;
-- Obter um arquivo `.pdf` a partir do código LaTeX.
-
-No Windows, a distribuição utilizada neste tutorial é o **MiKTeX**.
-
-No Linux, a distribuição utilizada é a **TeX Live**.
-
-# Próximos passos
-
-Depois de verificar a instalação, você pode instalar um editor para facilitar a escrita dos documentos LaTeX.
+Depois de instalar e testar a distribuição, você pode escolher um editor para facilitar a escrita dos documentos.
 
 Algumas opções são:
 
-- **TeXstudio**;
-- **Visual Studio Code** com uma extensão para LaTeX;
-- Outros editores compatíveis com LaTeX.
+- **TeXstudio:** editor voltado à produção de documentos LaTeX.
+- **Visual Studio Code:** editor de código que pode ser configurado para trabalhar com LaTeX por meio de extensões.
 
-Lembre-se de que o editor é apenas a ferramenta utilizada para escrever o documento. A compilação continua sendo realizada pela distribuição LaTeX instalada no computador.
+O editor e a distribuição são componentes diferentes. Instalar um editor, por si só, não garante que o computador tenha todas as ferramentas necessárias para compilar documentos localmente.
 
-Depois, continue pelos tutoriais da plataforma para aprender sobre estrutura de documentos, formatação, imagens, tabelas, equações, citações, referências e outros recursos do LaTeX.
+## Checklist final
+
+- [ ] Instalei uma distribuição LaTeX compatível com meu sistema.
+- [ ] Atualizei a instalação quando necessário.
+- [ ] O comando `pdflatex --version` funciona no terminal.
+- [ ] Criei o arquivo `primeiro-documento.tex`.
+- [ ] Compilei o documento sem erros que impeçam a geração do PDF.
+- [ ] Abri o PDF e conferi o resultado.
+
+## Próximos passos
+
+Com o ambiente instalado e funcionando, você pode avançar para os tutoriais de estrutura de documentos, formatação de texto, equações, imagens, tabelas e referências bibliográficas.

@@ -22,7 +22,7 @@ Ao final deste tutorial, você será capaz de criar um documento LaTeX básico, 
 ## Pré-requisitos
 
 - Ter um editor de texto ou editor LaTeX disponível.
-- Ter uma distribuição LaTeX instalada, caso deseje compilar o documento localmente. Consulte o [Guia de Instalação](../tutoriais/guia-instalacao-latex), se necessário.
+- Ter uma distribuição LaTeX instalada, caso deseje compilar o documento localmente. Consulte o guia de instalação do LaTeX, se necessário.
 
 ## 1. Entendendo a estrutura de um documento
 
@@ -31,7 +31,7 @@ Um documento LaTeX é organizado em duas partes principais:
 - **Preâmbulo:** contém a declaração da classe do documento, os pacotes e as configurações gerais.
 - **Corpo:** contém o conteúdo que aparecerá no documento final, como títulos, parágrafos, seções, imagens e equações.
 
-Essa separação facilita a organização e a manutenção do arquivo.
+Essa separação facilita a organização, a manutenção e a formatação do arquivo.
 
 ## 2. Declarando a classe do documento
 
@@ -75,10 +75,10 @@ Veja um exemplo:
 Os comandos utilizados são:
 
 - `\usepackage[T1]{fontenc}` configura a codificação das fontes utilizadas pelo pdfLaTeX.
-- `\usepackage[brazil]{babel}` configura convenções linguísticas do português do Brasil, como nomes de elementos e hifenização.
+- `\usepackage[brazil]{babel}` configura convenções linguísticas do português do Brasil, como a hifenização e os nomes de determinados elementos.
 - `\usepackage{graphicx}` permite inserir e dimensionar imagens.
 
-Materiais mais antigos podem apresentar `\usepackage[utf8]{inputenc}`. Em distribuições LaTeX modernas, o UTF-8 normalmente já é o padrão para entrada de texto, portanto esse pacote costuma ser desnecessário. Em ambientes antigos, a configuração pode depender da distribuição e do compilador.
+Materiais mais antigos podem apresentar o comando `\usepackage[utf8]{inputenc}`. Em distribuições LaTeX modernas, o UTF-8 normalmente já é o padrão para a entrada de texto, portanto esse pacote costuma ser desnecessário. Em ambientes antigos, a configuração pode depender da distribuição e do compilador utilizados.
 
 **Atenção:** os pacotes devem ser carregados no preâmbulo, antes de `\begin{document}`.
 
@@ -113,7 +113,7 @@ Entenda os comandos:
 - `\section{...}` cria uma seção.
 - `\end{document}` encerra o documento.
 
-Os comandos `\title`, `\author` e `\date` definem as informações do título. O comando `\maketitle` é o responsável por exibi-las.
+Os comandos `\title`, `\author` e `\date` definem as informações do título. O comando `\maketitle` é responsável por exibi-las no documento.
 
 ## 5. Documento completo
 
@@ -161,11 +161,11 @@ Você também pode compilar utilizando a opção correspondente do seu editor La
 
 ## 7. Erros comuns
 
-- **Esquecer `\begin{document}`:** o documento não terá a estrutura necessária para compilar.
+- **Esquecer `\begin{document}`:** o documento não terá a estrutura necessária para compilar corretamente.
 - **Esquecer `\end{document}`:** o arquivo ficará incompleto e poderá gerar erros.
 - **Colocar `\usepackage` depois de `\begin{document}`:** os pacotes devem ser carregados no preâmbulo.
-- **Esquecer as chaves de um comando:** comandos como `\title{Meu Documento}` precisam dos argumentos corretamente delimitados.
-- **Executar a compilação na pasta errada:** o terminal precisa localizar o arquivo `.tex`, ou você deve informar seu caminho.
+- **Esquecer as chaves de um comando:** comandos como `\title{Meu Documento}` precisam ter seus argumentos delimitados corretamente.
+- **Executar a compilação na pasta errada:** o terminal precisa localizar o arquivo `.tex`, ou você deve informar o caminho até ele.
 
 ## 8. Exercício prático
 
@@ -189,4 +189,4 @@ Crie uma segunda versão do documento com as seguintes alterações:
 
 ## Próximos passos
 
-Depois de compreender a estrutura básica, avance para o tutorial sobre seções e capítulos para aprender a organizar documentos maiores.
+Depois de compreender a estrutura básica, avance para o tutorial **Seções e Capítulos** para aprender a organizar documentos maiores.
