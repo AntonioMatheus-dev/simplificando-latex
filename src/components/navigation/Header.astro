@@ -1,5 +1,4 @@
 ---
-
 interface Props { title?: string; }
 const { title } = Astro.props;
 ---
@@ -13,10 +12,7 @@ const { title } = Astro.props;
     <span class="brand-mark" aria-hidden="true">∑</span>
     <span class="brand-name">Simplificando <span>LaTeX</span></span>
   </a>
-  <div class="header-search">
-    <input type="text" placeholder="Buscar conteúdos..." class="search-input" />
-  </div>
-  <span class="header-context">{title}</span>
+
 </header>
 
 <style>
@@ -24,14 +20,6 @@ const { title } = Astro.props;
   .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; white-space: nowrap; }
   .brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .65rem; background: var(--accent); color: white; font-size: 1.35rem; }
   .brand-name span { color: var(--accent); }
-  .header-search { width: min(100%, 470px); justify-self: center; }
-  .header-search :global(.search-container) { max-width: none; }
-  .header-search :global(.search-form) { gap: 0; }
-  .header-search :global(.search-input) { min-height: 42px; padding: .6rem .85rem .6rem 2.65rem; border: 1px solid var(--line); border-radius: .7rem; background: #f8f9fc; color: var(--ink); }
-  .header-search :global(.search-button) { position: absolute; left: .6rem; top: 50%; transform: translateY(-50%); padding: .2rem; background: transparent; color: var(--muted); }
-  .header-search :global(.search-button:hover) { color: var(--accent); background: transparent; }
-  .header-search :global(.search-button svg) { width: 18px; height: 18px; }
-  .header-context { justify-self: end; color: var(--muted); font-size: .83rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sidebar-toggle { display: none; }
   @media (max-width: 1120px) { .header { grid-template-columns: var(--sidebar-left-width) minmax(200px, 1fr); } .header-context { display: none; } }
   @media (max-width: 760px) {
