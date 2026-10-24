@@ -2,13 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import ProgressSidebar from '@/components/navigation/ProgressSidebar.astro';
-import { extractHeadings } from '@/utils/headings';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
 export async function getStaticPaths() {
   const erros = await getCollection('erros');
 
@@ -19,17 +12,12 @@ export async function getStaticPaths() {
 }
 
 const { erro } = Astro.props;
-const { Content } = await render(erro);
-
-const markdownPath = path.resolve(__dirname, `../../../../content/erros/${erro.id}.md`);
-let headings: { id: string; text: string; level: number }[] = [];
-
-try {
-  const markdownContent = fs.readFileSync(markdownPath, 'utf-8');
-  headings = extractHeadings(markdownContent);
-} catch {
-  headings = [];
-}
+const { Content, headings: renderedHeadings } = await render(erro);
+const headings = renderedHeadings.map((heading) => ({
+  id: heading.slug,
+  text: heading.text,
+  level: heading.depth,
+}));
 ---
 
 <BaseLayout title={`${erro.data.titulo} - Simplificando LaTeX`}>
