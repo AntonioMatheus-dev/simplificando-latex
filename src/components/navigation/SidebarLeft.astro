@@ -17,7 +17,6 @@ const topicos = [
   { slug: 'referencias', label: 'Referências', icon: '≡' },
   { slug: 'normas-abnt', label: 'Normas ABNT', icon: '▣' },
   { slug: 'erros', label: 'Erros', icon: '!' },
-  { slug: 'instalacao-configuracao', label: 'Instalação e Configuração', icon: '⚙' },
 ] as const;
 
 const [tutoriais, roteiros, exemplos, templates, erros] = await Promise.all([
@@ -168,10 +167,6 @@ const navegacaoPrincipal = [
     </div>
   </nav>
 
-  <div class="sidebar-note">
-    <span class="note-mark" aria-hidden="true">✦</span>
-    <p>Aprenda no seu ritmo, um conceito de cada vez.</p>
-  </div>
 </aside>
 
 <style>
@@ -183,9 +178,9 @@ const navegacaoPrincipal = [
     min-width: 0;
     display: flex;
     flex-direction: column;
+    font-weight: bold;
     background: #20283b;
     color: #e9edf7;
-    border-right: 1px solid #303a52;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: #48536c transparent;
@@ -213,9 +208,9 @@ const navegacaoPrincipal = [
 
   .primary-nav-card {
     padding: 0.65rem;
-    border: 1px solid #3a4660;
+    border: 1px solid #1b305e;
     border-radius: 0.85rem;
-    background: #252f46;
+    background: #292828;
   }
 
   .nav-section-label {
@@ -372,24 +367,6 @@ const navegacaoPrincipal = [
     color: #fff;
     font-weight: 650;
     box-shadow: inset 2px 0 #91a9f2;
-  }
-
-  .sidebar-note {
-    display: flex;
-    gap: 0.7rem;
-    align-items: flex-start;
-    margin: auto 0.8rem 1rem;
-    padding: 0.85rem;
-    border: 1px solid #37435d;
-    border-radius: 0.8rem;
-    background: #252f46;
-    color: #bac5db;
-  }
-
-  .sidebar-note p {
-    margin: 0;
-    font-size: 0.76rem;
-    line-height: 1.5;
   }
 
   .note-mark {

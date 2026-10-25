@@ -16,19 +16,17 @@ const { title } = Astro.props;
 </header>
 
 <style>
-  .header { height: var(--header-height); position: sticky; top: 0; z-index: 180; display: grid; grid-template-columns: var(--sidebar-left-width) minmax(240px, 1fr) var(--sidebar-right-width); align-items: center; gap: 1.5rem; padding: 0 1.5rem 0 1.25rem; background: #fff; border-bottom: 1px solid var(--line); }
-  .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; white-space: nowrap; }
+  .header { height: var(--header-height); position: sticky; top: 0; z-index: 180; display: grid; grid-template-columns: var(--sidebar-left-width) minmax(240px, 1fr) var(--sidebar-right-width); align-items: center; gap: 1.5rem; padding: 0 1.5rem 0 1.25rem; background: #252f46; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; color: #e9edf7; text-decoration: none; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; white-space: nowrap; }
   .brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .65rem; background: var(--accent); color: white; font-size: 1.35rem; }
-  .brand-name span { color: var(--accent); }
+  .brand-name span { color: #b7c5ec; }
   .sidebar-toggle { display: none; }
   @media (max-width: 1120px) { .header { grid-template-columns: var(--sidebar-left-width) minmax(200px, 1fr); } .header-context { display: none; } }
   @media (max-width: 760px) {
-    .header { height: auto; min-height: var(--header-height); grid-template-columns: 40px minmax(0,1fr); grid-template-rows: 52px 44px; gap: 0 .75rem; padding: .35rem .9rem .55rem; }
+    .header { height: auto; min-height: var(--header-height); grid-template-columns: 40px minmax(0,1fr); grid-template-rows: 52px; gap: 0 .75rem; padding: .35rem .9rem; }
     .brand { font-size: .98rem; }
     .brand-mark { width: 1.8rem; height: 1.8rem; }
-    .header-search { display: block; grid-column: 1 / -1; grid-row: 2; width: 100%; }
-    .header-search :global(.search-input) { min-height: 40px; }
-    .sidebar-toggle { display: grid; place-items: center; grid-column: 1; grid-row: 1; width: 40px; height: 40px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: .65rem; cursor: pointer; }
+    .sidebar-toggle { display: grid; place-items: center; grid-column: 1; grid-row: 1; width: 40px; height: 40px; color: #e9edf7; background: transparent; border: 1px solid #48536c; border-radius: .65rem; cursor: pointer; }
     .brand { grid-column: 2; grid-row: 1; }
   }
 </style>

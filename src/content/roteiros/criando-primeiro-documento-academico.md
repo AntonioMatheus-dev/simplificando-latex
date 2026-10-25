@@ -18,6 +18,7 @@ tags:
 
 # Criando seu primeiro documento acadêmico
 
+
 ## Objetivo
 
 Ao concluir este roteiro, você terá um documento básico com título, identificação de autoria, data, seções e parágrafos, pronto para ser processado em um ambiente com LaTeX.

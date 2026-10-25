@@ -47,7 +47,12 @@ const { headings = [], currentHeading, steps = [] } = Astro.props;
   <script>
     // Scroll spy para destacar heading atual
     const links = document.querySelectorAll('.progress-link');
-    const headings = Array.from(links).map((l) => document.querySelector(l.getAttribute('href')!)).filter(Boolean);
+    const headings = Array.from(links)
+      .map((link) => {
+        const target = link.getAttribute('href');
+        return target ? document.querySelector(target) : null;
+      })
+      .filter((heading): heading is Element => heading !== null);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -132,7 +137,7 @@ const { headings = [], currentHeading, steps = [] } = Astro.props;
     color: var(--accent);
     font-weight: 500;
     background-color: var(--accent-soft);
-    border-left-color: var(--accent);
+    border-left-color: var(--accent); 
   }
 
   .steps-list li {
