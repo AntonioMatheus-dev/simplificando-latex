@@ -1,0 +1,238 @@
+<search class="site-search" aria-label="Pesquisar conteúdos">
+  <label class="sr-only" for="content-search">Pesquisar conteúdos</label>
+  <input
+    id="content-search"
+    type="search"
+    placeholder="Buscar tutoriais, exemplos e mais..."
+    autocomplete="off"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-controls="content-search-results"
+    aria-expanded="false"
+  />
+  <div class="search-results" id="content-search-results" role="listbox" hidden></div>
+  <p class="sr-only" id="content-search-status" aria-live="polite"></p>
+</search>
+
+<script>
+  interface SearchItem {
+    titulo: string;
+    descricao: string;
+    tipo: string;
+    topico: string;
+    tipoTrabalho?: string;
+    dificuldade?: string;
+    etapa?: string;
+    tags: string[];
+    url: string;
+  }
+
+  const input = document.querySelector<HTMLInputElement>('#content-search');
+  const results = document.querySelector<HTMLDivElement>('#content-search-results');
+  const status = document.querySelector<HTMLParagraphElement>('#content-search-status');
+  let items: SearchItem[] = [];
+
+  const normalize = (value: string) =>
+    value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+
+  const closeResults = () => {
+    if (!results || !input) return;
+    results.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+  };
+
+  const showMessage = (message: string) => {
+    if (!results || !input) return;
+    results.replaceChildren();
+    const item = document.createElement('p');
+    item.className = 'search-message';
+    item.textContent = message;
+    results.append(item);
+    results.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  };
+
+  const renderResults = (query: string) => {
+    if (!input || !results || !status) return;
+    const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+
+    if (terms.length === 0) {
+      closeResults();
+      status.textContent = '';
+      return;
+    }
+
+    const matches = items
+      .map((item) => {
+        const title = normalize(item.titulo);
+        const description = normalize(item.descricao);
+        const metadata = normalize([
+          item.tipo,
+          item.topico,
+          item.tipoTrabalho,
+          item.dificuldade,
+          item.etapa,
+          ...item.tags,
+        ].filter(Boolean).join(' '));
+        const searchable = `${title} ${description} ${metadata}`;
+        const score = terms.reduce((total, term) => {
+          if (!searchable.includes(term)) return -1;
+          return total
+            + (title.includes(term) ? 10 : 0)
+            + (description.includes(term) ? 5 : 0)
+            + (metadata.includes(term) ? 3 : 0);
+        }, 0);
+        return { item, score };
+      })
+      .filter((match) => match.score >= 0)
+      .sort((a, b) => b.score - a.score || a.item.titulo.localeCompare(b.item.titulo, 'pt-BR'))
+      .slice(0, 8);
+
+    results.replaceChildren();
+    if (matches.length === 0) {
+      showMessage('Nenhum conteúdo encontrado.');
+      status.textContent = 'Nenhum conteúdo encontrado.';
+      return;
+    }
+
+    for (const { item } of matches) {
+      const link = document.createElement('a');
+      link.className = 'search-result';
+      link.href = item.url;
+      link.setAttribute('role', 'option');
+
+      const title = document.createElement('strong');
+      title.textContent = item.titulo;
+      const description = document.createElement('span');
+      description.textContent = item.descricao;
+      const metadata = document.createElement('small');
+      metadata.textContent = `${item.tipo} · ${item.topico}`;
+      link.append(title, description, metadata);
+      results.append(link);
+    }
+
+    results.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    status.textContent = `${matches.length} ${matches.length === 1 ? 'resultado encontrado' : 'resultados encontrados'}.`;
+  };
+
+  if (input && results && status) {
+    fetch(`${import.meta.env.BASE_URL}search-index.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Busca indisponível: HTTP ${response.status}`);
+        return response.json() as Promise<SearchItem[]>;
+      })
+      .then((searchItems) => {
+        items = searchItems;
+        if (input.value.trim()) renderResults(input.value);
+      })
+      .catch((error: unknown) => {
+        console.error('Não foi possível carregar o índice de busca.', error);
+        showMessage('A busca está temporariamente indisponível.');
+        status.textContent = 'A busca está temporariamente indisponível.';
+      });
+
+    input.addEventListener('input', () => renderResults(input.value));
+    input.addEventListener('focus', () => {
+      if (input.value.trim()) renderResults(input.value);
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeResults();
+    });
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Node)) return;
+      if (!event.target.isConnected || !event.target.parentElement?.closest('.site-search')) closeResults();
+    });
+  }
+</script>
+
+<style>
+  .site-search {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    justify-self: center;
+  }
+
+  .site-search input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #53617c;
+    border-radius: 0.65rem;
+    background: #2b354d;
+    color: #f5f7fc;
+    font: inherit;
+  }
+
+  .site-search input::placeholder {
+    color: #b1bbcf;
+  }
+
+  .search-results {
+    position: absolute;
+    z-index: 300;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    left: 0;
+    max-height: min(65vh, 480px);
+    overflow-y: auto;
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: 0 12px 32px rgb(15 23 42 / 0.2);
+  }
+
+  .search-result {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 0.5rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .search-result:hover,
+  .search-result:focus-visible {
+    background: var(--accent-soft);
+  }
+
+  .search-result span {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .search-result small {
+    color: var(--accent);
+    font-size: 0.75rem;
+    text-transform: capitalize;
+  }
+
+  .search-message {
+    margin: 0;
+    padding: 0.8rem;
+    color: var(--muted);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 760px) {
+    .site-search {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      max-width: none;
+    }
+  }
+</style>

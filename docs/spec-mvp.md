@@ -66,7 +66,7 @@ Desenvolver uma plataforma web educacional estática (Astro) que centralize tuto
 ### Architecture
 - **Framework:** Astro (SSG - Static Site Generation)
 - **Content:** Astro Content Collections with Markdown/MDX
-- **Search:** Static client-side search (Pagefind or Fuse.js) with index generated at build time (ADR-0005)
+- **Search:** Custom vanilla JavaScript client-side search with a JSON index generated at build time (ADR-0005); no Pagefind/Fuse.js dependency
 - **Deployment:** Static hosting (Vercel, Netlify, or GitHub Pages)
 - **No backend:** Platform is fully static, no server-side execution
 
@@ -74,7 +74,7 @@ Desenvolver uma plataforma web educacional estática (Astro) que centralize tuto
 - **Required fields:** titulo, descricao, tipo, topico
 - **Optional fields:** tipoTrabalho, dificuldade, etapa, preRequisitos, tags
 - **Topic values:** estrutura, formatacao, imagens, tabelas, equacoes, citacoes, referencias, normas-abnt, erros, instalacao-configuracao
-- **Type values:** tutorial, roteiro, exemplo, template
+- **Type values:** tutorial, roteiro, exemplo, template, erro
 - **Work type values:** tcc, artigo, trabalho-disciplina, relatorio, apresentacao, geral
 - **Difficulty values:** basico, intermediario, avancado
 - **Stage values:** iniciacao, estruturacao, formatacao, elementos, citacoes-referencias, revisao, finalizacao
@@ -86,7 +86,7 @@ Desenvolver uma plataforma web educacional estática (Astro) que centralize tuto
 - **Roteiro-specific:** preRequisitos detalhados, sequencia de tarefas, checklist, resultado esperado
 
 ### Code Examples (ADR-0007)
-- Code blocks with syntax highlighting (RF12)
+- Code blocks with syntax highlighting (RF-012)
 - Separate explanation section describing commands used
 - Inline comments allowed when helpful, but main explanation is separate
 - No interactive examples with expand/collapse in MVP
@@ -111,9 +111,9 @@ Desenvolver uma plataforma web educacional estática (Astro) que centralize tuto
 - Content can be integrated into tutorials and roteiros
 
 ### Installation (ADR-0010)
-- One recommended distribution for one primary OS
+- MiKTeX for Windows and TeX Live for Linux
 - Step-by-step guide: installation, initial configuration, verification
-- Other distributions/OS for future versions
+- Linux examples cover Ubuntu/Debian, Fedora and Arch Linux; other distributions remain outside the MVP
 
 ### Authentication (ADR-0002)
 - No login, no user accounts, no authentication in MVP
@@ -174,8 +174,8 @@ Desenvolver uma plataforma web educacional estática (Astro) que centralize tuto
 
 ### Documents Updated
 - CONTEXT.md: Added glossary (Language section)
-- requisitos-funcionais.md: Updated RF01-RF12 with scopes and metadata values
+- requisitos-funcionais.md: Updated RF-001-RF-012 with scopes and metadata values
 - requisitos-nao-funcionais.md: No changes needed
-- matriz-rastreabilidade.md: RF13 marked as out of scope
+- matriz-rastreabilidade.md: RF-013 marked as out of scope
 - evidencias.md: Reorganized sections 5 and 6
 - docs/adr/: 11 ADRs created (0001-0011)

@@ -1,5 +1,5 @@
 import type { AstroIntegration } from 'astro';
-import { writeFileSync, mkdirSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,8 +8,15 @@ interface SearchItem {
   descricao: string;
   tipo: string;
   topico: string;
+  tipoTrabalho?: string;
+  dificuldade?: string;
+  etapa?: string;
   tags: string[];
   url: string;
+}
+
+interface Frontmatter {
+  [key: string]: string | string[];
 }
 
 function getCollectionPath(tipo: string): string {
@@ -18,64 +25,90 @@ function getCollectionPath(tipo: string): string {
     roteiro: 'roteiros',
     exemplo: 'exemplos',
     template: 'templates',
+    erro: 'erros',
   };
   return paths[tipo] || tipo;
 }
 
-function parseFrontmatter(content: string): Record<string, string> {
+function parseFrontmatter(content: string): Frontmatter {
   const match = content.match(/^---\n([\s\S]*?)\n---/);
   if (!match) return {};
 
-  const frontmatter: Record<string, string> = {};
   const lines = match[1].split('\n');
-
+  const frontmatter: Frontmatter = {};
   for (const line of lines) {
     const colonIndex = line.indexOf(':');
     if (colonIndex > 0) {
       const key = line.slice(0, colonIndex).trim();
-      let value = line.slice(colonIndex + 1).trim();
-      value = value.replace(/^["']|["']$/g, '');
-      frontmatter[key] = value;
+      const value = line.slice(colonIndex + 1).trim();
+      if (value) frontmatter[key] = value.replace(/^["']|["']$/g, '');
+    }
+  }
+
+  const tagsIndex = lines.findIndex((line) => /^tags:\s*/.test(line));
+  if (tagsIndex >= 0) {
+    const tagsDeclaration = lines[tagsIndex].replace(/^tags:\s*/, '').trim();
+    if (tagsDeclaration.startsWith('[') && tagsDeclaration.endsWith(']')) {
+      frontmatter.tags = tagsDeclaration
+        .slice(1, -1)
+        .split(',')
+        .map((tag) => tag.trim().replace(/^["']|["']$/g, ''))
+        .filter(Boolean);
+    } else {
+      const tags: string[] = [];
+      for (const line of lines.slice(tagsIndex + 1)) {
+        const tagMatch = line.match(/^\s+-\s+(.+)\s*$/);
+        if (!tagMatch) {
+          if (line.trim()) break;
+          continue;
+        }
+        tags.push(tagMatch[1].trim().replace(/^["']|["']$/g, ''));
+      }
+      frontmatter.tags = tags;
     }
   }
 
   return frontmatter;
 }
 
+function getStringField(frontmatter: Frontmatter, field: string): string | undefined {
+  const value = frontmatter[field];
+  return typeof value === 'string' ? value : undefined;
+}
+
+function listMarkdownFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) return listMarkdownFiles(path);
+    return entry.isFile() && entry.name.endsWith('.md') ? [path] : [];
+  });
+}
+
 function generateSearchIndexFromFiles(contentDir: string): SearchItem[] {
-  const collections = ['tutoriais', 'roteiros', 'exemplos', 'templates'];
+  const collections = ['tutoriais', 'roteiros', 'exemplos', 'templates', 'erros'];
   const items: SearchItem[] = [];
 
   for (const collection of collections) {
     const collectionPath = resolve(contentDir, collection);
     if (!existsSync(collectionPath)) continue;
 
-    const files = readdirSync(collectionPath);
-
-    for (const file of files) {
-      if (!file.endsWith('.md')) continue;
-
-      const filePath = resolve(collectionPath, file);
-      if (!statSync(filePath).isFile()) continue;
-
+    for (const filePath of listMarkdownFiles(collectionPath)) {
+      const file = filePath.slice(collectionPath.length + 1);
       const content = readFileSync(filePath, 'utf-8');
       const frontmatter = parseFrontmatter(content);
-
-      const titulo = frontmatter['titulo'] || '';
-      const descricao = frontmatter['descricao'] || '';
-      const tipo = frontmatter['tipo'] || collection.replace(/s$/, '');
-      const topico = frontmatter['topico'] || '';
-      const tagsStr = frontmatter['tags'] || '';
-      const tags = tagsStr ? tagsStr.replace(/[\[\]"]/g, '').split(',').map(t => t.trim()) : [];
-
-      const id = file.replace('.md', '');
+      const tipo = getStringField(frontmatter, 'tipo') ?? collection.replace(/s$/, '');
+      const id = file.replace(/\.md$/, '');
+      const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
       items.push({
-        titulo,
-        descricao,
+        titulo: getStringField(frontmatter, 'titulo') ?? '',
+        descricao: getStringField(frontmatter, 'descricao') ?? '',
         tipo,
-        topico,
+        topico: getStringField(frontmatter, 'topico') ?? '',
+        tipoTrabalho: getStringField(frontmatter, 'tipoTrabalho'),
+        dificuldade: getStringField(frontmatter, 'dificuldade'),
+        etapa: getStringField(frontmatter, 'etapa'),
         tags,
-        url: `/${getCollectionPath(tipo)}/${id}`,
+        url: `/${getCollectionPath(tipo)}/${id.replace(/\\/g, '/')}`,
       });
     }
   }

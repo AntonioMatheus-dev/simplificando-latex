@@ -18,8 +18,10 @@ const topicLabels: Record<string, string> = {
   'instalacao-configuracao': 'Instalação e Configuração',
 };
 
-const dificuldadeLabels: Record<string, string> = {
-  basico: 'Básico',
+type DificuldadeLabel = 'Iniciante' | 'Intermediário' | 'Avançado';
+
+const dificuldadeLabels: Record<string, DificuldadeLabel> = {
+  basico: 'Iniciante',
   intermediario: 'Intermediário',
   avancado: 'Avançado',
 };

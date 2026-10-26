@@ -1,4 +1,4 @@
-# ADR-0010 — Instalação do LaTeX no MVP
+# ADR-0010 — Instalação recomendada por sistema operacional no MVP
 
 ## Status
 

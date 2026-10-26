@@ -12,4 +12,4 @@
 - [ ] Lista inclui no mínimo 5 erros
 - [ ] Erros são organizados por tipo ou categoria
 - [ ] Página é responsiva e legível
-- [ ] Busca (RF01) indexa erros para encontrá-los por palavras-chave
+- [ ] Busca (RF-001) indexa erros para encontrá-los por palavras-chave

@@ -45,7 +45,7 @@ Os requisitos apresentados neste documento não devem ser interpretados como uma
 Encontrar conteúdos relacionados ao LaTeX de forma centralizada e rápida.
 
 **Requisito funcional:**
-**RF01 — O sistema deve permitir que o usuário pesquise conteúdos da plataforma por meio de palavras-chave.**
+**RF-001 — O sistema deve permitir que o usuário pesquise conteúdos da plataforma por meio de palavras-chave.**
 
 **Prioridade:** Alta.
 
@@ -60,7 +60,7 @@ Encontrar conteúdos relacionados ao LaTeX de forma centralizada e rápida.
 Localizar conteúdos por diferentes perspectivas de organização, considerando o contexto do trabalho que o estudante está desenvolvendo.
 
 **Requisito funcional:**
-**RF02 — O sistema deve organizar os conteúdos em categorias relacionadas aos temas e às atividades de elaboração de trabalhos acadêmicos.**
+**RF-002 — O sistema deve organizar os conteúdos em categorias relacionadas aos temas e às atividades de elaboração de trabalhos acadêmicos.**
 
 **Prioridade:** Alta.
 
@@ -75,7 +75,7 @@ Localizar conteúdos por diferentes perspectivas de organização, considerando 
 Aprender LaTeX de maneira gradual, com orientações sequenciais.
 
 **Requisito funcional:**
-**RF03 — O sistema deve disponibilizar tutoriais passo a passo sobre os principais recursos e procedimentos do LaTeX.**
+**RF-003 — O sistema deve disponibilizar tutoriais passo a passo sobre os principais recursos e procedimentos do LaTeX.**
 
 **Prioridade:** Alta.
 
@@ -90,7 +90,7 @@ Aprender LaTeX de maneira gradual, com orientações sequenciais.
 Executar tarefas específicas por meio de orientações práticas e organizadas.
 
 **Requisito funcional:**
-**RF04 — O sistema deve disponibilizar roteiros práticos para orientar o usuário na execução de tarefas específicas em LaTeX.**
+**RF-004 — O sistema deve disponibilizar roteiros práticos para orientar o usuário na execução de tarefas específicas em LaTeX.**
 
 **Prioridade:** Alta.
 
@@ -105,7 +105,7 @@ Executar tarefas específicas por meio de orientações práticas e organizadas.
 Aprender por meio de exemplos práticos e compreender a finalidade dos trechos de código apresentados.
 
 **Requisito funcional:**
-**RF05 — O sistema deve disponibilizar exemplos de código LaTeX acompanhados de explicações sobre sua utilização.**
+**RF-005 — O sistema deve disponibilizar exemplos de código LaTeX acompanhados de explicações sobre sua utilização.**
 
 **Prioridade:** Alta.
 
@@ -122,7 +122,7 @@ As respostas abertas também mencionaram dificuldades relacionadas à compreens�
 Compreender a função e a utilização dos comandos apresentados nos conteúdos.
 
 **Requisito funcional:**
-**RF06 — O sistema deve apresentar explicações sobre os comandos LaTeX utilizados nos exemplos e tutoriais.**
+**RF-006 — O sistema deve apresentar explicações sobre os comandos LaTeX utilizados nos exemplos e tutoriais.**
 
 **Prioridade:** Alta.
 
@@ -137,7 +137,7 @@ Compreender a função e a utilização dos comandos apresentados nos conteúdos
 Ter modelos que possam ser utilizados como ponto de partida para diferentes tipos de trabalhos acadêmicos.
 
 **Requisito funcional:**
-**RF07 — O sistema deve disponibilizar templates e modelos de documentos acadêmicos em LaTeX.**
+**RF-007 — O sistema deve disponibilizar templates e modelos de documentos acadêmicos em LaTeX.**
 
 **Prioridade:** Alta.
 
@@ -152,7 +152,7 @@ Ter modelos que possam ser utilizados como ponto de partida para diferentes tipo
 Compreender como realizar a formatação acadêmica utilizando LaTeX.
 
 **Requisito funcional:**
-**RF08 — O sistema deve disponibilizar conteúdos sobre a aplicação de normas acadêmicas e formatação de trabalhos utilizando LaTeX.**
+**RF-008 — O sistema deve disponibilizar conteúdos sobre a aplicação de normas acadêmicas e formatação de trabalhos utilizando LaTeX.**
 
 **Prioridade:** Alta.
 
@@ -169,7 +169,7 @@ Nas respostas abertas, foram relatadas dificuldades relacionadas à compilação
 Compreender erros comuns e obter orientação para solucioná-los.
 
 **Requisito funcional:**
-**RF09 — O sistema deve disponibilizar orientações para identificação, interpretação e correção de erros comuns em LaTeX.**
+**RF-009 — O sistema deve disponibilizar orientações para identificação, interpretação e correção de erros comuns em LaTeX.**
 
 **Prioridade:** Alta.
 
@@ -184,7 +184,7 @@ Compreender erros comuns e obter orientação para solucioná-los.
 Obter orientação para preparar o ambiente necessário para utilizar LaTeX.
 
 **Requisito funcional:**
-**RF10 — O sistema deve disponibilizar orientações sobre instalação e configuração das ferramentas necessárias para utilização do LaTeX.**
+**RF-010 — O sistema deve disponibilizar orientações sobre instalação e configuração das ferramentas necessárias para utilização do LaTeX.**
 
 **Prioridade:** Média.
 
@@ -199,7 +199,7 @@ Obter orientação para preparar o ambiente necessário para utilizar LaTeX.
 Reutilizar exemplos apresentados pela plataforma durante a elaboração dos próprios documentos.
 
 **Requisito funcional:**
-**RF11 — O sistema deve permitir que o usuário copie os trechos de código LaTeX apresentados nos conteúdos.**
+**RF-011 — O sistema deve permitir que o usuário copie os trechos de código LaTeX apresentados nos conteúdos.**
 
 **Prioridade:** Média.
 
@@ -214,7 +214,7 @@ Reutilizar exemplos apresentados pela plataforma durante a elaboração dos pró
 Facilitar a leitura e compreensão visual dos exemplos de código.
 
 **Requisito funcional:**
-**RF12 — O sistema deve apresentar exemplos de código LaTeX com destaque visual de sintaxe.**
+**RF-012 — O sistema deve apresentar exemplos de código LaTeX com destaque visual de sintaxe.**
 
 **Prioridade:** Média.
 

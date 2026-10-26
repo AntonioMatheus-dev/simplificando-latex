@@ -1,6 +1,6 @@
 # Contexto técnico do Simplificando LaTeX
 
-Documento de transferência de contexto para uma IA que vá analisar ou alterar este repositório. Ele descreve o estado observado em 9 de outubro de 2026. Antes de qualquer edição, confirme o estado atual dos arquivos, pois o repositório pode ter mudado depois desta data.
+Documento de transferência de contexto para uma IA que vá analisar ou alterar este repositório. Ele descreve o estado observado após a sincronização das funcionalidades e da documentação; confirme o estado atual dos arquivos antes de qualquer edição.
 
 ## Instruções para a IA que receber este documento
 
@@ -25,7 +25,7 @@ O MVP é estático e não possui autenticação, backend de aplicação, banco d
 - **Astro Content Collections** para conteúdo Markdown validado por schemas Zod.
 - **MDX** habilitado por `@astrojs/mdx`.
 - **Shiki** configurado pelo Astro para realce de sintaxe LaTeX/TeX com tema `github-dark`.
-- **CSS** nos componentes/layouts e folha global. O `README.md` menciona Tailwind, mas não há Tailwind nas dependências ou configuração observadas; não assuma que esteja instalado.
+- **CSS** nos componentes/layouts e folha global. Tailwind não está declarado nas dependências nem configurado.
 - Busca própria em JavaScript no navegador e índice JSON criado no build, sem backend e sem dependência de busca externa.
 - `@astrojs/sitemap` para sitemap.
 - npm, com dependências registradas em `package-lock.json`.
@@ -40,7 +40,7 @@ npm run preview
 npx tsc --noEmit
 ```
 
-`npm run build` e `npx tsc --noEmit` passaram após a implementação visual descrita em “Estado atual”. Esse é o último resultado registrado; rode-os novamente depois de mudanças. Não há script `test` configurado.
+`npm run build` e `npx --no-install tsc --noEmit` são as validações técnicas disponíveis. Não há script `test` configurado; build/typecheck não substituem testes funcionais, de usabilidade, acessibilidade, desempenho ou compatibilidade.
 
 ## Pastas e arquivos
 
@@ -48,7 +48,7 @@ npx tsc --noEmit
 
 - `AGENTS.md`: regras locais para agentes; exige rastreabilidade a requisitos e leitura de contexto, especificação, critérios e ADR antes de implementar.
 - `CONTEXT.md`: contexto do produto, limites do MVP e vocabulário do domínio.
-- `README.md`: apresentação e instruções iniciais. Parte da descrição de tecnologias/estrutura pode estar desatualizada em relação ao código (por exemplo, menciona Tailwind).
+- `README.md`: apresentação e instruções iniciais.
 - `CHECKLIST.md`: checklist do projeto.
 - `ASTRO_SETUP.md`, `SETUP_COMPLETE.md`: documentação de configuração inicial.
 - `astro.config.mjs`: configuração Astro, integrações MDX/sitemap/índice da busca, tema Shiki e alias `@` para `src`.
@@ -63,7 +63,7 @@ npx tsc --noEmit
 - `specs/README.md`: índice/orientação de especificações.
 - `pesquisa/questionario-inicial.md`: instrumento de pesquisa.
 - `pesquisa/evidencias.md`, `pesquisa/resultados-questionario.md`: evidências e resultados usados para derivar requisitos.
-- `requisitos/requisitos-funcionais.md`: requisitos RF01 em diante, inclusive busca, organização, conteúdos, templates, erros, instalação, cópia e realce de código.
+- `requisitos/requisitos-funcionais.md`: requisitos RF-001 em diante, inclusive busca, organização, conteúdos, templates, erros, instalação, cópia e realce de código.
 - `requisitos/requisitos-nao-funcionais.md`: responsividade, usabilidade, consistência, desempenho, compatibilidade, acessibilidade, legibilidade e evolução.
 - `requisitos/matriz-rastreabilidade.md`: relação entre evidências, necessidades, requisitos, implementação e validação.
 - `dominio/glossario.md`: termos do domínio.
@@ -83,7 +83,7 @@ ADRs relevantes:
 - `0007`: código apresentado separado da explicação didática.
 - `0008`: normas acadêmicas explicadas por tarefas práticas.
 - `0009`: orientação de erros em referência e contexto, sem diagnóstico automático.
-- `0010`: instalação concentrada em uma distribuição/sistema operacional recomendado.
+- `0010`: guia de instalação para Windows/MiKTeX e Linux/TeX Live, com exemplos de distribuições Linux selecionadas.
 - `0011`: modelo padronizado de conteúdo e metadados.
 
 ### `public/`
@@ -161,9 +161,14 @@ Campos base obrigatórios: `titulo`, `descricao`, `tipo`, `topico`. O tipo tamb�
 
 #### Busca
 
-`src/integrations/search-index.ts` lê os arquivos `.md` de tutoriais, roteiros, exemplos e templates, extrai campos simples de frontmatter e grava o JSON estático. `src/components/ui/Search.astro` carrega esse JSON no cliente e pontua resultados por título, descrição, tags e tópico.
+`src/integrations/search-index.ts` percorre recursivamente os arquivos `.md` das collections de tutoriais, roteiros, exemplos, templates e erros. Extrai título, descrição, tipo, tópico, tipo de trabalho, dificuldade, etapa e tags para `search-index.json`. `src/components/ui/Search.astro` carrega o índice no navegador, normaliza consultas sem acentos e ordena correspondências por relevância.
 
-Não substitua isso por serviço externo, backend ou biblioteca sem requisito/justificativa. Ao alterar frontmatter, valide se o parser simples do índice ainda suporta a representação usada. A collection `erros` atualmente não é incluída no índice de busca: considere isso uma limitação a verificar contra o escopo antes de alterar.
+Não substitua isso por serviço externo, backend ou biblioteca sem requisito/justificativa. Ao alterar frontmatter, valide se o parser simples do índice ainda suporta a representação usada. O componente reapresenta a consulta se o usuário digitar antes de o índice terminar de carregar.
+
+### Filtros e prévia de templates
+
+- `src/components/content/ContentFilters.astro` filtra os conteúdos da página `/topicos` por tipo de trabalho, dificuldade e etapa, combinando os critérios selecionados.
+- `src/pages/templates/[slug].astro` exibe como texto a prévia do arquivo `.tex` associado ao template e disponibiliza seu download. A plataforma não compila LaTeX.
 
 ### `.agents/skills/` e `skills-lock.json`
 
@@ -190,7 +195,7 @@ Skills listadas no lock e instaladas no caminho verificado:
 
 Uma IA externa talvez não tenha acesso a `/home/antoniom/Documentos/TCC-projeto`. Nesse caso, forneça os `SKILL.md` relevantes ou instrua a IA a seguir este resumo, sem alegar que ela leu arquivos inacessíveis. Aplique skills apenas quando o tipo de tarefa corresponder. Skills são fluxos de trabalho, não requisitos funcionais do produto, e não sobrepõem o pedido do usuário nem as instruções locais do repositório.
 
-## Estado atual da interface
+## Estado atual da interface e validação
 
 Foi implementada uma reorganização visual baseada na composição de três áreas da referência fornecida pelo usuário, sem copiar nome, identidade ou marca do site de referência:
 
@@ -203,16 +208,18 @@ Em desktop, as três colunas ficam no grid. Em larguras menores o painel direito
 
 Arquivos principais tocados nessa alteração: `src/layouts/BaseLayout.astro`, `src/layouts/ContentLayout.astro`, `src/components/navigation/Header.astro`, `src/components/navigation/SidebarLeft.astro` e `src/components/navigation/ProgressSidebar.astro`.
 
-Validação registrada após essa implementação: `npm run build` gerou 49 páginas e `npx tsc --noEmit` terminou sem erros. Não foi realizada validação visual manual em desktop/tablet/celular.
+O cabeçalho inclui a busca global. `/topicos` inclui filtros secundários por tipo de trabalho, dificuldade e etapa, além dos cards dos tópicos.
+
+O build mais recente registrado antes desta atualização gerou 50 páginas, e `npx --no-install tsc --noEmit` terminou sem diagnósticos. Rode ambos novamente após alterações de código. Não há testes automatizados configurados e não foi realizada validação visual manual em desktop/tablet/celular.
 
 ## Cuidados e pontos de verificação
 
 - O status Git observado durante a preparação continha muitas alterações staged e arquivos não rastreados. Antes de continuar, confira o status atual e preserve o trabalho. Não conclua que todas as alterações listadas são parte do pedido atual.
-- O README descreve Tailwind e uma pasta `tests/`, mas tais dependências/pasta não foram encontradas na estrutura atual.
+- Não há suíte de testes automatizados nem diretório `tests/` configurados no projeto.
 - `src/pages/*/[slug].astro` tenta ler Markdown por caminho de filesystem para montar o índice contextual; verifique `markdownPath` nessas páginas. A localização atual dos arquivos é `src/content/...`, e falhas de leitura são capturadas, podendo deixar o painel contextual sem títulos mesmo que a página compile.
 - Páginas de detalhe podem renderizar elementos `<main>` próprios dentro do `<main>` do `BaseLayout`; avalie semântica HTML ao mexer nessa hierarquia.
-- O índice de busca percorre arquivos diretamente na raiz de cada collection, não recursivamente, e não indexa `erros`.
-- A declaração de tipos no ADR-0011 e em requisitos pode não coincidir integralmente com o schema atual (por exemplo, o enum técnico inclui `erro`). Não altere o modelo sem verificar ADR-0011 e todas as páginas que leem os metadados.
+- O parser do índice de busca lê um subconjunto simples do frontmatter; mudanças de formato precisam ser verificadas contra os dados gerados.
+- O ADR-0011 e o schema técnico incluem `erro` como tipo de conteúdo.
 - O `site` em `astro.config.mjs` usa `https://simplificando-latex.example.com`; confirme o domínio de deploy antes de tratar sitemap como pronto para produção.
 - Não mude a busca, taxonomia, conteúdo, acessibilidade, estrutura das collections ou limites do MVP incidentalmente em uma tarefa visual.
 

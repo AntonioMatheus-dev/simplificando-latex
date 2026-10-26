@@ -127,19 +127,41 @@ Quando o processo terminar, verifique a instalação:
 pdflatex --version
 ```
 
-### Fedora, Arch Linux e outras distribuições
+### Fedora
 
-Os nomes dos pacotes e os comandos variam entre distribuições e versões. Por isso, não é recomendável copiar comandos destinados ao Ubuntu ou Debian sem verificar sua compatibilidade.
+No Fedora, instale o esquema médio da TeX Live pelo `dnf`:
 
-Para continuar:
+```bash
+sudo dnf install texlive-scheme-medium
+```
 
-1. Identifique sua distribuição e versão.
-2. Consulte a documentação oficial do sistema.
-3. Procure pelos pacotes da TeX Live que fornecem o `pdflatex` e os componentes necessários para seus documentos.
-4. Instale os pacotes usando o gerenciador de pacotes recomendado pela distribuição.
-5. Execute `pdflatex --version` para verificar se o programa está disponível.
+Confirme que o executável está disponível:
 
-Você também pode consultar a [documentação oficial da TeX Live](https://tug.org/texlive/doc.html) e as informações sobre a [TeX Live nas distribuições Linux](https://tug.org/texlive/distro.html).
+```bash
+pdflatex --version
+```
+
+O nome e a disponibilidade dos esquemas podem variar conforme a versão do Fedora. Consulte os [pacotes oficiais do Fedora para TeX Live](https://packages.fedoraproject.org/search?query=texlive-scheme-medium) caso o gerenciador não encontre o pacote.
+
+### Arch Linux
+
+No Arch Linux, instale os pacotes TeX Live pelos repositórios oficiais:
+
+```bash
+sudo pacman -S texlive-latex texlive-latexrecommended texlive-latexextra texlive-fontsrecommended texlive-lang
+```
+
+Depois, confirme que o `pdflatex` está disponível:
+
+```bash
+pdflatex --version
+```
+
+O Arch Linux organiza a TeX Live em pacotes separados e pode atualizar essa divisão. Confira a seção de [TeX Live na ArchWiki](https://wiki.archlinux.org/title/TeX_Live) se os nomes dos pacotes mudarem.
+
+### Outras distribuições Linux
+
+Para distribuições não listadas, consulte a documentação oficial do sistema e procure pelos pacotes da TeX Live que fornecem `pdflatex`, suporte a LaTeX e idiomas. A [documentação oficial da TeX Live](https://tug.org/texlive/doc.html) também descreve as opções de instalação.
 
 **Atenção:** quando a TeX Live é instalada pelos repositórios do sistema, as atualizações normalmente são administradas pelo próprio gerenciador de pacotes da distribuição. Evite misturar métodos de instalação e atualização sem compreender as diferenças.
 

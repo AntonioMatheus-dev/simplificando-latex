@@ -1,6 +1,6 @@
 # Formato único com seções variantes para tutoriais e roteiros
 
-Tutoriais passo a passo (RF03) e roteiros práticos (RF04) atendem à mesma necessidade central — orientar o estudante de forma prática e organizada — mas possuem diferenças de apresentação. Criar dois modelos técnicos distintos aumentaria a complexidade de manutenção e expansão do conteúdo sem benefício proporcional para o MVP.
+Tutoriais passo a passo (RF-003) e roteiros práticos (RF-004) atendem à mesma necessidade central — orientar o estudante de forma prática e organizada — mas possuem diferenças de apresentação. Criar dois modelos técnicos distintos aumentaria a complexidade de manutenção e expansão do conteúdo sem benefício proporcional para o MVP.
 
 Um formato único com seções opcionais permite diferenciar tutorial e roteiro quando isso trouxer valor educacional, sem duplicar estrutura técnica. A estrutura base (título, descrição, objetivo, pré-requisitos, etapas, código, explicações) é comum; as seções variantes (objetivo de aprendizagem, exercícios, checklist, resultado esperado) são opcionais conforme o tipo.
 

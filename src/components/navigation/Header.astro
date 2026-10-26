@@ -1,4 +1,6 @@
 ---
+import Search from '@/components/ui/Search.astro';
+
 interface Props { title?: string; }
 const { title } = Astro.props;
 ---
@@ -12,7 +14,7 @@ const { title } = Astro.props;
     <span class="brand-mark" aria-hidden="true">∑</span>
     <span class="brand-name">Simplificando <span>LaTeX</span></span>
   </a>
-
+  <Search />
 </header>
 
 <style>
@@ -23,7 +25,7 @@ const { title } = Astro.props;
   .sidebar-toggle { display: none; }
   @media (max-width: 1120px) { .header { grid-template-columns: var(--sidebar-left-width) minmax(200px, 1fr); } .header-context { display: none; } }
   @media (max-width: 760px) {
-    .header { height: auto; min-height: var(--header-height); grid-template-columns: 40px minmax(0,1fr); grid-template-rows: 52px; gap: 0 .75rem; padding: .35rem .9rem; }
+    .header { height: auto; min-height: var(--header-height); grid-template-columns: 40px minmax(0,1fr); grid-template-rows: 52px 44px; gap: 0 .75rem; padding: .35rem .9rem; }
     .brand { font-size: .98rem; }
     .brand-mark { width: 1.8rem; height: 1.8rem; }
     .sidebar-toggle { display: grid; place-items: center; grid-column: 1; grid-row: 1; width: 40px; height: 40px; color: #e9edf7; background: transparent; border: 1px solid #48536c; border-radius: .65rem; cursor: pointer; }

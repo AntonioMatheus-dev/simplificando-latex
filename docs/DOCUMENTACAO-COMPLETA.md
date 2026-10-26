@@ -69,12 +69,14 @@ simplificando-latex/
 
 | Tecnologia | Versão | Uso |
 |------------|--------|-----|
-| Astro | 7.2.1 | Framework estático |
-| TypeScript | 5.3.3 | Tipagem estática |
-| MDX | 7.0.5 | Suporte a Markdown+JSX |
-| Sitemap | 3.1.1 | Geração de sitemap |
-| Shiki | (integrado) | Syntax highlighting |
-| Zod | (integrado) | Validação de schema |
+| Astro | `^7.2.1` (package.json) | Framework e geração estática |
+| TypeScript | `^5.3.3` (package.json) | Tipagem estática |
+| `@astrojs/mdx` | `^7.0.5` (package.json) | Suporte a MDX |
+| `@astrojs/sitemap` | `^3.1.1` (package.json) | Geração de sitemap |
+| Shiki | Integrado ao Astro | Destaque de sintaxe |
+| Zod | Usado pelo Astro Content | Validação dos schemas |
+
+Os valores com `^` são as faixas declaradas no manifesto, não necessariamente as versões instaladas no ambiente.
 
 ---
 
@@ -197,7 +199,8 @@ O `item.id` é o nome do arquivo `.md` sem extensão.
 - Campo de busca com dropdown de resultados
 - Busca no `search-index.json` (gerado no build)
 - Normaliza texto (remove acentos, minúsculas)
-- Scoring: título (10pts), descrição (5pts), tags (3pts), tópico (2pts)
+- Aceita consultas com vários termos e ordena resultados por relevância, título, descrição e metadados (tipo, tópico, tipo de trabalho, dificuldade, etapa e tags)
+- Exibe até oito resultados e mensagens acessíveis de estado vazio/erro
 
 ### `CopyButton.astro`
 - Botão "Copiar" em todos os blocos `<pre class="astro-code">`
@@ -218,10 +221,12 @@ O `item.id` é o nome do arquivo `.md` sem extensão.
 ### `search-index.ts`
 Plugin customizado que roda após o build:
 
-1. Lê todos os arquivos `.md` de `src/content/` (diretamente do disco)
-2. Extrai frontmatter (titulo, descricao, tipo, topico, tags)
+1. Percorre recursivamente os `.md` nas collections `tutoriais`, `roteiros`, `exemplos`, `templates` e `erros`
+2. Extrai título, descrição, tipo, tópico, tipo de trabalho, dificuldade, etapa e tags do frontmatter
 3. Gera `dist/search-index.json`
-4. O Search.astro carrega esse JSON no client
+4. `Search.astro` carrega o JSON no navegador e pesquisa em memória
+
+O parser do índice é intencionalmente simples; mantenha o formato de frontmatter suportado ou adapte o parser junto com qualquer mudança nesse formato.
 
 ### Shiki (Syntax Highlighting)
 Configurado em `astro.config.mjs`:
@@ -251,6 +256,8 @@ Runtime (client):
   Search.astro → carrega search-index.json → indexa em memória
   Usuário digita → normaliza → calcula score → mostra resultados
 ```
+
+Os metadados indexados incluem as classificações usadas nos filtros secundários. O índice abrange também os conteúdos da collection `erros`.
 
 ### Como adicionar campos à busca
 
@@ -292,6 +299,9 @@ Edite `Search.astro`:
 1. Arquivo `.md` em `src/content/templates/` (descrição do template)
 2. Arquivo `.tex` em `public/templates/` (arquivo real para download)
 3. Campo `arquivo` no frontmatter liga os dois
+4. A página de detalhe mostra uma prévia do texto `.tex` e oferece o download
+
+O conteúdo da prévia é exibido como texto, sem compilar o documento LaTeX no site.
 
 ### Fluxo de download
 

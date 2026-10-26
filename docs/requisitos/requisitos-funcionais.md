@@ -2,13 +2,13 @@
 
 Os requisitos funcionais representam os comportamentos e serviços que a plataforma deverá oferecer aos seus usuários. Os requisitos iniciais foram derivados das evidências obtidas no questionário aplicado aos estudantes.
 
-## RF01 — Pesquisa de conteúdos
+## RF-001 — Pesquisa de conteúdos
 
 **Descrição:**
 O sistema deve permitir que o usuário pesquise conteúdos da plataforma por meio de palavras-chave, utilizando um índice gerado durante o processo de build, sem necessidade de backend ou banco de dados em tempo de execução.
 
 **Escopo do MVP:**
-A busca será implementada com solução estática no cliente (ex: Pagefind, Fuse.js), considerando títulos, descrições e metadados dos conteúdos. Será limitada ao conteúdo publicado e indexado pela plataforma. Serviços externos de busca ou soluções baseadas em backend ficam para evolução futura.
+A busca usa uma solução estática no cliente com índice gerado no build, considerando títulos, descrições e metadados dos conteúdos publicados, inclusive erros. A implementação atual utiliza JavaScript vanilla; serviços externos, backend e bibliotecas externas de busca ficam para evolução futura.
 
 **Prioridade:** Alta.
 
@@ -16,7 +16,7 @@ A busca será implementada com solução estática no cliente (ex: Pagefind, Fus
 
 ---
 
-## RF02 — Organização dos conteúdos
+## RF-002 — Organização dos conteúdos
 
 **Descrição:**
 O sistema deve organizar os conteúdos por tópico como taxonomia principal de navegação. As demais perspectivas (tipo de trabalho, etapa de elaboração, dificuldade) serão utilizadas como classificação e filtros secundários (ADR-0004, ADR-0011).
@@ -30,12 +30,12 @@ A navegação principal será por tópico, com os valores: estrutura, formatacao
 
 ---
 
-## RF03 — Tutoriais passo a passo
+## RF-003 — Tutoriais passo a passo
 
 **Descrição:**
 O sistema deve disponibilizar tutoriais passo a passo sobre os principais recursos e procedimentos do LaTeX.
 
-**Formato (compatível com RF04):**
+**Formato (compatível com RF-004):**
 Tutoriais e roteiros compartilham uma estrutura base comum (título, descrição/introdução, objetivo, pré-requisitos, conteúdo em etapas, exemplos de código e explicações). Tutoriais incluem opcionalmente: objetivo de aprendizagem, explicações conceituais, exemplos progressivos e exercícios. A definição técnica da representação (Markdown/MDX, Content Collections) fica para a especificação.
 
 **Prioridade:** Alta.
@@ -44,12 +44,12 @@ Tutoriais e roteiros compartilham uma estrutura base comum (título, descrição
 
 ---
 
-## RF04 — Roteiros práticos
+## RF-004 — Roteiros práticos
 
 **Descrição:**
 O sistema deve disponibilizar roteiros práticos para orientar o usuário na execução de tarefas específicas em LaTeX.
 
-**Formato (compatível com RF03):**
+**Formato (compatível com RF-003):**
 Tutoriais e roteiros compartilham uma estrutura base comum (título, descrição/introdução, objetivo, pré-requisitos, conteúdo em etapas, exemplos de código e explicações). Roteiros incluem opcionalmente: pré-requisitos detalhados, sequência de tarefas, checklist e resultado esperado. A definição técnica da representação fica para a especificação.
 
 **Prioridade:** Alta.
@@ -58,13 +58,13 @@ Tutoriais e roteiros compartilham uma estrutura base comum (título, descrição
 
 ---
 
-## RF05 — Exemplos de código comentados
+## RF-005 — Exemplos de código comentados
 
 **Descrição:**
 O sistema deve disponibilizar exemplos de código LaTeX em blocos próprios, com destaque de sintaxe, acompanhados de uma seção de explicação que descreva os principais comandos e elementos utilizados.
 
 **Escopo do MVP:**
-Os exemplos poderão ser associados a tutoriais e roteiros (RF03/RF04) como parte das etapas do conteúdo. O código poderá conter comentários quando contribuir para a compreensão, mas a explicação principal ficará em seção separada. Não haverá exemplos interativos com expansão/colapso de explicações no MVP.
+Os exemplos poderão ser associados a tutoriais e roteiros (RF-003/RF-004) como parte das etapas do conteúdo. O código poderá conter comentários quando contribuir para a compreensão, mas a explicação principal ficará em seção separada. Não haverá exemplos interativos com expansão/colapso de explicações no MVP.
 
 **Prioridade:** Alta.
 
@@ -72,13 +72,13 @@ Os exemplos poderão ser associados a tutoriais e roteiros (RF03/RF04) como part
 
 ---
 
-## RF06 — Explicação de comandos
+## RF-006 — Explicação de comandos
 
 **Descrição:**
 O sistema deve apresentar, em seção separada do código, explicações sobre os comandos LaTeX utilizados nos exemplos e tutoriais.
 
 **Escopo do MVP:**
-A explicação deve priorizar os comandos efetivamente utilizados no exemplo, evitando documentação completa da linguagem. A seção de explicação deve estar organizar de forma clara e associada ao bloco de código correspondente.
+A explicação deve priorizar os comandos efetivamente utilizados no exemplo, evitando documentação completa da linguagem. A seção de explicação deve estar organizada de forma clara e associada ao bloco de código correspondente.
 
 **Prioridade:** Alta.
 
@@ -86,7 +86,7 @@ A explicação deve priorizar os comandos efetivamente utilizados no exemplo, ev
 
 ---
 
-## RF07 — Templates e modelos
+## RF-007 — Templates e modelos
 
 **Descrição:**
 O sistema deve disponibilizar templates simples de documentos acadêmicos em LaTeX, com estrutura pronta e comentários explicativos. O usuário deverá poder baixar o arquivo `.tex` e utilizá-lo como ponto de partida (ADR-0003).
@@ -100,13 +100,13 @@ Templates para três tipos de documento: TCC, artigo e trabalho de disciplina. C
 
 ---
 
-## RF08 — Orientações sobre normas acadêmicas
+## RF-008 — Orientações sobre normas acadêmicas
 
 **Descrição:**
 O sistema deve disponibilizar conteúdos sobre a aplicação de normas acadêmicas e formatação de trabalhos utilizando LaTeX, organizados por tarefas práticas de formatação.
 
 **Escopo do MVP:**
-O conteúdo integrará a orientação sobre a norma com sua aplicação no LaTeX, focando em tarefas como: configuração de margens e espaçamento, estrutura de elementos pré-textuais, citações, referências, figuras, tabelas e outros elementos relevantes. A explicação da norma será suficiente para que o estudante compreenda o que precisa ser feito, sem reproduzir ou aprofundar integralmente as normas da ABNT. Esse conteúdo poderá ser integrado aos tutoriais e roteiros (RF03/RF04).
+O conteúdo integrará a orientação sobre a norma com sua aplicação no LaTeX, focando em tarefas como: configuração de margens e espaçamento, estrutura de elementos pré-textuais, citações, referências, figuras, tabelas e outros elementos relevantes. A explicação da norma será suficiente para que o estudante compreenda o que precisa ser feito, sem reproduzir ou aprofundar integralmente as normas da ABNT. Esse conteúdo poderá ser integrado aos tutoriais e roteiros (RF-003/RF-004).
 
 **Prioridade:** Alta.
 
@@ -114,13 +114,13 @@ O conteúdo integrará a orientação sobre a norma com sua aplicação no LaTeX
 
 ---
 
-## RF09 — Orientação sobre erros
+## RF-009 — Orientação sobre erros
 
 **Descrição:**
 O sistema deve disponibilizar orientações para identificação, interpretação e correção de erros comuns em LaTeX, por meio de duas abordagens complementares.
 
 **Escopo do MVP:**
-Uma lista de erros comuns como referência rápida (mensagem/tipo de erro, causa possível, orientação de correção), e orientações contextualizadas nos tutoriais e roteiros (RF03/RF04), abordando erros relevantes para a tarefa em execução. O foco será em erros de compilação, sintaxe, estrutura e formatação. Não será implementado sistema automático de diagnóstico ou correção.
+Uma lista de erros comuns como referência rápida (mensagem/tipo de erro, causa possível, orientação de correção), e orientações contextualizadas nos tutoriais e roteiros (RF-003/RF-004), abordando erros relevantes para a tarefa em execução. O foco será em erros de compilação, sintaxe, estrutura e formatação. Não será implementado sistema automático de diagnóstico ou correção.
 
 **Prioridade:** Alta.
 
@@ -128,7 +128,7 @@ Uma lista de erros comuns como referência rápida (mensagem/tipo de erro, causa
 
 ---
 
-## RF10 — Instalação e configuração
+## RF-010 — Instalação e configuração
 
 **Descrição:**
 O sistema deve disponibilizar um guia prático para instalação e configuração de uma distribuição LaTeX recomendada para Windows e Linux.
@@ -142,7 +142,7 @@ O guia apresentará o processo de instalação passo a passo para Windows (MiKTe
 
 ---
 
-## RF11 — Cópia de código
+## RF-011 — Cópia de código
 
 **Descrição:**
 O sistema deve permitir que o usuário copie os trechos de código LaTeX apresentados nos conteúdos.
@@ -153,13 +153,13 @@ O sistema deve permitir que o usuário copie os trechos de código LaTeX apresen
 
 ---
 
-## RF12 — Destaque de sintaxe
+## RF-012 — Destaque de sintaxe
 
 **Descrição:**
 O sistema deve apresentar exemplos de código LaTeX com destaque visual de sintaxe.
 
-**Relação com RF05:**
-O destaque de sintaxe é parte do formato de apresentação dos exemplos de código (RF05). A tecnologia específica para syntax highlighting será definida na etapa de especificação técnica, priorizando solução compatível com a arquitetura estática do Astro.
+**Relação com RF-005:**
+O destaque de sintaxe é parte do formato de apresentação dos exemplos de código (RF-005). A tecnologia específica para syntax highlighting será definida na etapa de especificação técnica, priorizando solução compatível com a arquitetura estática do Astro.
 
 **Prioridade:** Média.
 

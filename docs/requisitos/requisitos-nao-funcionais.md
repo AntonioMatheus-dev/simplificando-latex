@@ -4,7 +4,7 @@ Os requisitos não funcionais definem características de qualidade, restriçõe
 
 Os requisitos apresentados nesta seção foram definidos a partir das evidências obtidas no questionário inicial e de decisões técnicas necessárias ao desenvolvimento da plataforma. A distinção entre essas origens é mantida para evitar atribuir ao questionário informações que não foram diretamente investigadas.
 
-## RNF01 — Interface responsiva
+## RNF-001 — Interface responsiva
 
 **Descrição:** A plataforma deve possuir uma interface responsiva, adaptando sua apresentação a diferentes tamanhos de tela, com prioridade de experiência de uso para computadores e notebooks.
 
@@ -16,7 +16,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF02 — Simplicidade e intuitividade
+## RNF-002 — Simplicidade e intuitividade
 
 **Descrição:** A plataforma deve apresentar uma interface simples e intuitiva, permitindo que estudantes encontrem e compreendam os conteúdos disponibilizados sem complexidade desnecessária.
 
@@ -28,7 +28,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF03 — Organização e consistência da interface
+## RNF-003 — Organização e consistência da interface
 
 **Descrição:** A plataforma deve apresentar os conteúdos de maneira clara, organizada e consistente, mantendo padrões de navegação, estrutura e apresentação entre suas páginas.
 
@@ -40,7 +40,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF04 — Desempenho
+## RNF-004 — Desempenho
 
 **Descrição:** A plataforma deve apresentar tempo de carregamento adequado, evitando atrasos desnecessários durante a navegação e acesso aos conteúdos.
 
@@ -52,7 +52,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF05 — Compatibilidade com navegadores
+## RNF-005 — Compatibilidade com navegadores
 
 **Descrição:** A plataforma deve funcionar corretamente nos principais navegadores modernos utilizados em computadores e notebooks.
 
@@ -64,7 +64,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF06 — Compatibilidade com padrões Web
+## RNF-006 — Compatibilidade com padrões Web
 
 **Descrição:** A plataforma deve utilizar tecnologias Web de acordo com padrões atuais, buscando garantir compatibilidade e funcionamento adequado nos ambientes suportados.
 
@@ -76,7 +76,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF07 — Manutenibilidade
+## RNF-007 — Manutenibilidade
 
 **Descrição:** O código-fonte da plataforma deve ser organizado de forma modular e estruturada, facilitando sua compreensão, manutenção e evolução.
 
@@ -88,7 +88,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF08 — Acessibilidade
+## RNF-008 — Acessibilidade
 
 **Descrição:** A plataforma deve adotar práticas de acessibilidade na apresentação e organização de seus conteúdos e elementos de interface.
 
@@ -100,7 +100,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF09 — Legibilidade dos conteúdos
+## RNF-009 — Legibilidade dos conteúdos
 
 **Descrição:** A plataforma deve apresentar textos, exemplos de código LaTeX e demais conteúdos de maneira legível e visualmente organizada.
 
@@ -112,7 +112,7 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ---
 
-## RNF10 — Evolutividade
+## RNF-010 — Evolutividade
 
 **Descrição:** A estrutura da plataforma deve permitir a inclusão de novos tutoriais, roteiros, exemplos e modelos sem exigir alterações significativas na estrutura existente.
 
@@ -126,6 +126,6 @@ Os requisitos apresentados nesta seção foram definidos a partir das evidência
 
 ## Observação sobre a origem dos requisitos
 
-Os requisitos RNF01, RNF02, RNF03 e RNF09 possuem relação direta com as necessidades identificadas no levantamento inicial. Os demais foram definidos como requisitos técnicos e de qualidade necessários para orientar o desenvolvimento da plataforma.
+Os requisitos RNF-001, RNF-002, RNF-003 e RNF-009 possuem relação direta com as necessidades identificadas no levantamento inicial. Os demais foram definidos como requisitos técnicos e de qualidade necessários para orientar o desenvolvimento da plataforma.
 
 A avaliação de usabilidade realizada posteriormente por meio do **System Usability Scale (SUS)** será utilizada como instrumento de validação da percepção de usabilidade da plataforma, não sendo considerada, por si só, um requisito não funcional.

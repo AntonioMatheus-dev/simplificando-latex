@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import ContentFilters from '@/components/content/ContentFilters.astro';
 
 const topicos = [
   { slug: 'estrutura', label: 'Estrutura' },
@@ -25,6 +26,30 @@ const todasCollections = await Promise.all([
 
 const todosConteudos = todasCollections.flat();
 
+const topicLabels = Object.fromEntries(topicos.map(({ slug, label }) => [slug, label]));
+const typeLabels: Record<string, string> = {
+  tutorial: 'Tutorial',
+  roteiro: 'Roteiro',
+  exemplo: 'Exemplo',
+  template: 'Template',
+  erro: 'Erro',
+};
+
+const filterItems = todosConteudos
+  .map((content) => ({
+    titulo: content.data.titulo,
+    descricao: content.data.descricao,
+    tipo: content.data.tipo,
+    topico: content.data.topico,
+    tipoTrabalho: content.data.tipoTrabalho,
+    dificuldade: content.data.dificuldade,
+    etapa: content.data.etapa,
+    href: `/${content.data.tipo === 'tutorial' ? 'tutoriais' : content.data.tipo === 'roteiro' ? 'roteiros' : content.data.tipo === 'exemplo' ? 'exemplos' : content.data.tipo === 'template' ? 'templates' : 'erros'}/${content.id}`,
+    topicLabel: topicLabels[content.data.topico] ?? content.data.topico,
+    typeLabel: typeLabels[content.data.tipo] ?? content.data.tipo,
+  }))
+  .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+
 const contagensPorTopico = topicos.map((topico) => ({
   ...topico,
   quantidade: todosConteudos.filter((c) => c.data.topico === topico.slug).length,
@@ -46,6 +71,8 @@ const contagensPorTopico = topicos.map((topico) => ({
         </a>
       ))}
     </div>
+
+    <ContentFilters items={filterItems} />
   </main>
 </BaseLayout>
 

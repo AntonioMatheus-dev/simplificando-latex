@@ -1,147 +1,65 @@
 # Simplificando o LaTeX
 
-Plataforma web educacional voltada ao apoio de estudantes no processo de aprendizagem do LaTeX e na elaboração de trabalhos acadêmicos.
+Plataforma web educacional pública que reúne conteúdos para apoiar estudantes iniciantes no aprendizado de LaTeX e na elaboração de trabalhos acadêmicos. O site não compila documentos LaTeX e não substitui editores como Overleaf.
 
-## 🎯 Objetivo
+## Stack e requisitos
 
-Desenvolver uma plataforma que centralize tutoriais, roteiros práticos, exemplos e templates relacionados ao uso do LaTeX.
+- Astro 7.2 com geração estática.
+- TypeScript em modo estrito.
+- Astro Content Collections com conteúdo Markdown e schemas Zod.
+- Integrações MDX e Sitemap.
+- CSS em layouts, componentes e folha global; Tailwind não está configurado.
+- Shiki para realce dos blocos de código LaTeX/TeX.
+- Node.js `^20.19.0` ou `>=22.12.0` e npm.
 
-## 👥 Público-alvo
-
-Estudantes de graduação, com foco inicial nos estudantes do IFPI Campus Picos.
-
-## 🚀 Tecnologias
-
-- **Astro 7.2** - Framework web estático otimizado
-- **TypeScript Strict** - Tipagem segura
-- **MDX** - Markdown com componentes Astro
-- **Tailwind CSS** - Utilidades de estilo
-- **CSS Modular** - Estilos encapsulados
-
-## 📁 Estrutura do Projeto
-
-```
-simplificando-latex/
-├── docs/                    # Documentação do projeto
-│   ├── pesquisa/           # Pesquisas e questionários
-│   ├── requisitos/         # Requisitos e especificações
-│   ├── dominio/            # Glossário
-│   ├── arquitetura/        # Decisões arquiteturais
-│   └── specs/              # Especificações
-│
-├── src/
-│   ├── components/         # Componentes reutilizáveis
-│   │   ├── content/        # Componentes de conteúdo
-│   │   ├── navigation/     # Navegação
-│   │   └── ui/             # Componentes UI
-│   │
-│   ├── content/            # Coleções MDX
-│   ├── layouts/            # Layouts
-│   ├── pages/              # Páginas (roteamento)
-│   └── styles/             # Estilos globais
-│
-├── public/                 # Arquivos estáticos
-├── tests/                  # Testes automatizados
-├── astro.config.mjs        # Config do Astro
-└── tsconfig.json           # Config TypeScript
-```
-
-## 🛠️ Instalação
-
-### Pré-requisitos
-- Node.js 18+
-- npm ou yarn
-
-### Setup
+## Executar localmente
 
 ```bash
-# Instalar dependências
 npm install
-
-# Iniciar servidor de desenvolvimento
 npm run dev
+```
 
-# Build para produção
+O Astro informa a URL local ao iniciar (por padrão, `http://localhost:4321`).
+
+```bash
 npm run build
+npm run preview
+npx --no-install tsc --noEmit
 ```
 
-## 📝 Scripts
+Não há script nem suíte de testes automatizados configurados no `package.json`.
 
-- `npm run dev` - Servidor de desenvolvimento
-- `npm run build` - Build de produção
-- `npm run preview` - Visualizar build localmente
-- `npm run astro` - CLI do Astro
+## Estrutura
 
-## 📋 Situação do projeto
-
-Projeto em fase de **implementação técnica** com estrutura completa de Astro configurada.
-
-## 🔄 Fluxo da pesquisa
-
-1. ✅ Levantamento bibliográfico
-2. ✅ Questionário inicial com estudantes
-3. ✅ Levantamento e priorização de requisitos
-4. 🔄 **Desenvolvimento da plataforma** (em andamento)
-5. ⏳ Testes de uso
-6. ⏳ Aplicação do System Usability Scale (SUS)
-7. ⏳ Análise dos resultados
-
-## 🎨 Componentes Disponíveis
-
-### Conteúdo
-- `<CodeExample>` - Exemplos de código
-- `<TutorialCard>` - Cards de tutoriais
-- `<TemplateCard>` - Cards de templates
-
-### Navegação
-- `<Header>` - Cabeçalho
-- `<Sidebar>` - Navegação lateral
-- `<Breadcrumb>` - Breadcrumb
-
-### UI
-- `<Button>` - Botão reutilizável
-- `<Search>` - Campo de busca
-
-## 📚 Seções do Site
-
-1. **Tutoriais** - Guias passo a passo para aprender LaTeX
-2. **Roteiros** - Guias detalhados para tarefas específicas
-3. **Exemplos** - Snippets de código LaTeX
-4. **Templates** - Templates prontos para download
-
-## 📖 Criando Conteúdo
-
-Adicione arquivos MDX em `src/content/[colecao]/`:
-
-```mdx
----
-title: "Título"
-description: "Descrição"
-author: "Seu Nome"
-pubDate: 2024-01-01
----
-
-# Conteúdo
-
-<CodeExample 
-  title="Exemplo" 
-  language="latex" 
-  code="\\documentclass{article}" 
-/>
+```text
+src/
+  components/       Componentes Astro de conteúdo, navegação e interface
+  content/          Markdown das coleções tutoriais, roteiros, exemplos,
+                    templates e erros
+  integrations/     Integração que gera o índice estático de busca
+  layouts/          Layouts globais e de conteúdo
+  pages/            Rotas estáticas e páginas por slug
+  styles/           Estilos globais
+  utils/            Utilitários de conteúdo
+public/
+  templates/        Arquivos .tex servidos para download e prévia
+docs/               Contexto, requisitos, pesquisa e decisões arquiteturais
 ```
 
-## 🚀 Deploy
+As páginas incluem início, navegação por tópicos e listas/detalhes para tutoriais, roteiros, exemplos, templates e erros. Consulte [docs/DOCUMENTACAO-COMPLETA.md](./docs/DOCUMENTACAO-COMPLETA.md) para a visão detalhada.
 
-Compatível com qualquer plataforma de hosting estático:
-- Vercel
-- Netlify
-- GitHub Pages
-- Cloudflare Pages
+## Conteúdo e descoberta
 
-## 📄 Documentação
+As coleções usam metadados em português definidos em [src/content.config.ts](./src/content.config.ts): `titulo`, `descricao`, `tipo`, `topico` e, quando aplicável, `tipoTrabalho`, `dificuldade`, `etapa`, `preRequisitos`, `tags` e `arquivo`. Tópico é a taxonomia principal; as demais classificações apoiam a filtragem.
 
-Veja a [pasta docs/](./docs/) para mais detalhes sobre:
-- [Requisitos Funcionais](./docs/requisitos/requisitos-funcionais.md)
-- [Requisitos Não-Funcionais](./docs/requisitos/requisitos-nao-funcionais.md)
-- [Glossário do Domínio](./docs/dominio/glossario.md)
-- [Arquitetura](./docs/arquitetura/visao-geral.md)
+O índice `search-index.json` é gerado no build a partir das coleções, incluindo erros. A busca no cabeçalho pesquisa títulos, descrições, tags e classificações sem backend. A página `/topicos` lista os tópicos e oferece filtros secundários de tipo de trabalho, dificuldade e etapa.
+
+Os templates são arquivos `.tex` em `public/templates/`, com prévia do mesmo arquivo na página de detalhe e download direto.
+
+## Documentação do projeto
+
+- [Contexto e vocabulário](./CONTEXT.md)
+- [Requisitos funcionais](./docs/requisitos/requisitos-funcionais.md)
+- [Requisitos não funcionais](./docs/requisitos/requisitos-nao-funcionais.md)
+- [Matriz de rastreabilidade](./docs/requisitos/matriz-rastreabilidade.md)
+- [Decisões arquiteturais](./docs/adr/)

@@ -2,6 +2,9 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import ProgressSidebar from '@/components/navigation/ProgressSidebar.astro';
+import { readFileSync } from 'node:fs';
+import { basename, resolve } from 'node:path';
+
 export async function getStaticPaths() {
   const templates = await getCollection('templates');
 
@@ -21,6 +24,14 @@ const headings = renderedHeadings.map((heading) => ({
 
 const downloadUrl = template.data.arquivo
   ? `/templates/${template.data.arquivo}`
+  : null;
+const templateCode = template.data.arquivo
+  ? (() => {
+      if (basename(template.data.arquivo) !== template.data.arquivo) {
+        throw new Error(`Caminho de template inválido: ${template.data.arquivo}`);
+      }
+      return readFileSync(resolve(process.cwd(), 'public/templates', template.data.arquivo), 'utf-8');
+    })()
   : null;
 ---
 
@@ -49,6 +60,13 @@ const downloadUrl = template.data.arquivo
           </a>
         )}
       </header>
+
+      {templateCode && (
+        <section class="template-preview" aria-labelledby="template-preview-title">
+          <h2 id="template-preview-title">Prévia do arquivo .tex</h2>
+          <pre><code class="language-latex">{templateCode}</code></pre>
+        </section>
+      )}
 
       <div class="template-body">
         <Content />
@@ -137,6 +155,29 @@ const downloadUrl = template.data.arquivo
   .template-body {
     line-height: 1.8;
     color: var(--ink);
+  }
+
+  .template-preview {
+    margin: 2rem 0;
+  }
+
+  .template-preview h2 {
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+    font-size: 1.25rem;
+  }
+
+  .template-preview pre {
+    max-height: 36rem;
+    overflow: auto;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    white-space: pre;
   }
 
   .template-body :global(h2) {
