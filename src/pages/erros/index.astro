@@ -62,12 +62,12 @@ const erros = await getCollection('erros');
   .page-header h1 {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
-    color: #333;
+    color: var(--ink);
   }
 
   .page-header p {
     font-size: 1.125rem;
-    color: #666;
+    color: var(--muted);
     margin: 0;
   }
 
@@ -80,14 +80,14 @@ const erros = await getCollection('erros');
     max-width: 500px;
     padding: 0.75rem 1rem;
     font-size: 1rem;
-    border: 1px solid #e4e4e7;
+    border: 1px solid var(--line);
     border-radius: 0.5rem;
     outline: none;
     transition: border-color 0.2s;
   }
 
   .search-box input:focus {
-    border-color: #3b82f6;
+    border-color: var(--accent);
   }
 
   .empty-message {
@@ -103,7 +103,7 @@ const erros = await getCollection('erros');
   .erro-card {
     display: block;
     background: white;
-    border: 1px solid #e4e4e7;
+    border: 1px solid var(--line);
     border-radius: 0.5rem;
     padding: 1.5rem;
     text-decoration: none;
@@ -139,13 +139,13 @@ const erros = await getCollection('erros');
     padding: 0.2rem 0.5rem;
     background-color: #f4f4f5;
     border-radius: 0.25rem;
-    color: #666;
+    color: var(--muted);
   }
 
   .erro-card h2 {
     font-size: 1.25rem;
     margin: 0 0 0.75rem 0;
-    color: #333;
+    color: var(--ink);
   }
 
   .erro-message-preview {
@@ -164,7 +164,7 @@ const erros = await getCollection('erros');
 
   .erro-card p {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--muted);
     margin: 0;
     line-height: 1.5;
   }
@@ -172,7 +172,7 @@ const erros = await getCollection('erros');
   .no-results {
     text-align: center;
     padding: 2rem;
-    color: #666;
+    color: var(--muted);
   }
 </style>
 

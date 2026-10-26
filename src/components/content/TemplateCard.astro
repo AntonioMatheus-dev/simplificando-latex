@@ -29,7 +29,7 @@ const { title, description, category, downloadUrl } = Astro.props;
     display: flex;
     flex-direction: column;
     background: white;
-    border: 1px solid #e4e4e7;
+    border: 1px solid var(--line);
     border-radius: 0.5rem;
     padding: 1.5rem;
     height: 100%;
@@ -43,12 +43,12 @@ const { title, description, category, downloadUrl } = Astro.props;
   .card-content h3 {
     font-size: 1.25rem;
     margin: 0 0 0.5rem 0;
-    color: #333;
+    color: var(--ink);
   }
 
   .card-content p {
     margin: 0;
-    color: #666;
+    color: var(--muted);
     font-size: 0.9rem;
     line-height: 1.5;
   }
@@ -62,13 +62,13 @@ const { title, description, category, downloadUrl } = Astro.props;
   .category {
     font-size: 0.8rem;
     background-color: #f4f4f5;
-    color: #666;
+    color: var(--muted);
     padding: 0.25rem 0.75rem;
     border-radius: 0.25rem;
   }
 
   .download-btn {
-    background-color: #3b82f6;
+    background-color: var(--accent);
     color: white;
     padding: 0.5rem 1rem;
     border-radius: 0.25rem;
@@ -78,6 +78,6 @@ const { title, description, category, downloadUrl } = Astro.props;
   }
 
   .download-btn:hover {
-    background-color: #2563eb;
+    background-color: var(--accent-hover);
   }
 </style>

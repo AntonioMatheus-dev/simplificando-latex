@@ -29,7 +29,7 @@ const navigationItems = [
 <style>
   .sidebar {
     background-color: white;
-    border-right: 1px solid #e4e4e7;
+    border-right: 1px solid var(--line);
     padding: 1rem 0;
     min-height: calc(100vh - 60px);
   }
@@ -48,20 +48,20 @@ const navigationItems = [
     display: block;
     padding: 0.75rem 1.5rem;
     text-decoration: none;
-    color: #666;
+    color: var(--muted);
     transition: all 0.2s;
     border-left: 3px solid transparent;
   }
 
   a:hover {
     background-color: #f9f9f9;
-    color: #333;
+    color: var(--ink);
   }
 
   a.active {
-    background-color: #f0f9ff;
-    border-left-color: #3b82f6;
-    color: #3b82f6;
+    background-color: var(--accent-soft);
+    border-left-color: var(--accent);
+    color: var(--accent);
     font-weight: 600;
   }
 </style>

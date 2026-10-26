@@ -53,12 +53,12 @@ const elementProps = href ? { href } : { type, disabled };
 
   /* Variants */
   .button-primary {
-    background-color: #3b82f6;
+    background-color: var(--accent);
     color: white;
   }
 
   .button-primary:hover:not(:disabled) {
-    background-color: #2563eb;
+    background-color: var(--accent-hover);
   }
 
   .button-secondary {
@@ -72,11 +72,11 @@ const elementProps = href ? { href } : { type, disabled };
 
   .button-outline {
     background-color: transparent;
-    color: #3b82f6;
-    border: 2px solid #3b82f6;
+    color: var(--accent);
+    border: 2px solid var(--accent);
   }
 
   .button-outline:hover:not(:disabled) {
-    background-color: #f0f9ff;
+    background-color: var(--accent-soft);
   }
 </style>

@@ -103,11 +103,11 @@ const headings = renderedHeadings.map((heading) => ({
     gap: 0.5rem;
     margin-bottom: 1.5rem;
     font-size: 0.9rem;
-    color: #666;
+    color: var(--muted);
   }
 
   .breadcrumb a {
-    color: #3b82f6;
+    color: var(--accent);
     text-decoration: none;
   }
 
@@ -129,13 +129,13 @@ const headings = renderedHeadings.map((heading) => ({
   h1 {
     font-size: 2rem;
     margin: 0 0 0.75rem 0;
-    color: #333;
+    color: var(--ink);
     line-height: 1.2;
   }
 
   .description {
     font-size: 1.1rem;
-    color: #666;
+    color: var(--muted);
     line-height: 1.6;
     margin: 0;
   }
@@ -147,7 +147,7 @@ const headings = renderedHeadings.map((heading) => ({
   .erro-section h2 {
     font-size: 1.25rem;
     margin: 0 0 0.75rem 0;
-    color: #333;
+    color: var(--ink);
   }
 
   .erro-section p {
@@ -190,13 +190,13 @@ const headings = renderedHeadings.map((heading) => ({
   .erro-body {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: #333;
+    color: var(--ink);
   }
 
   .erro-body :global(h2) {
     font-size: 1.25rem;
     margin: 2rem 0 0.75rem 0;
-    color: #333;
+    color: var(--ink);
   }
 
   .erro-body :global(h3) {
@@ -236,7 +236,7 @@ const headings = renderedHeadings.map((heading) => ({
   .erro-tags {
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #e4e4e7;
+    border-top: 1px solid var(--line);
   }
 
   .erro-tags h3 {
@@ -256,6 +256,6 @@ const headings = renderedHeadings.map((heading) => ({
     padding: 0.25rem 0.75rem;
     background-color: #f4f4f5;
     border-radius: 1rem;
-    color: #666;
+    color: var(--muted);
   }
 </style>
