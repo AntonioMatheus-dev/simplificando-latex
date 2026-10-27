@@ -17,6 +17,46 @@ const { title } = Astro.props;
     <link rel="icon" type="image/png" href={faviconUrl.src} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <style is:inline>
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light;
+        --header-height: 68px;
+        --sidebar-left-width: 264px;
+        --sidebar-right-width: 264px;
+        --page-bg: #f3f5fa;
+        --surface: #fff;
+        --ink: #182033;
+        --muted: #64708a;
+        --line: #d8deeb;
+        --accent: #3857a6;
+        --accent-hover: #2d478f;
+        --accent-soft: #e9efff;
+      }
+      html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 1rem); }
+      body { margin: 0; min-height: 100vh; background: var(--page-bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
+      .layout-container { display: grid; grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr) var(--sidebar-right-width); min-height: calc(100vh - var(--header-height)); }
+      .main-content { min-width: 0; width: 100%; max-width: 1200px; margin: 0 auto; padding: 1.25rem clamp(1.5rem, 4vw, 3.5rem); }
+      .main-content > *:first-child { margin-top: 0; }
+      .sidebar-right-wrapper { min-width: 0; border-left: 1px solid var(--line); background: #f8faff; }
+      .site-footer { grid-column: 1 / -1; background: var(--surface); border-top: 1px solid var(--line); padding: 1.25rem; text-align: center; color: var(--muted); font-size: .85rem; }
+      .site-footer p { margin: 0; }
+      .sidebar-overlay { display: none; }
+      :focus-visible { outline: 3px solid #7894ee; outline-offset: 3px; }
+      .skip-link { position: fixed; z-index: 500; top: .5rem; left: .5rem; transform: translateY(-160%); background: var(--accent); color: white; padding: .6rem 1rem; border-radius: .5rem; }
+      .skip-link:focus { transform: translateY(0); }
+      @media (max-width: 1120px) {
+        :root { --sidebar-left-width: 240px; }
+        .layout-container { grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr); }
+        .sidebar-right-wrapper { display: none; }
+      }
+      @media (max-width: 760px) {
+        :root { --header-height: 112px; }
+        .layout-container { display: block; min-height: calc(100vh - var(--header-height)); }
+        .main-content { padding: 1.5rem 1rem 2.5rem; }
+        .sidebar-overlay.open { display: block; position: fixed; inset: var(--header-height) 0 0; z-index: 190; background: rgb(16 23 40 / .48); }
+      }
+    </style>
   </head>
   <body>
     <CopyButton />
@@ -52,44 +92,3 @@ const { title } = Astro.props;
     </script>
   </body>
 </html>
-
-<style is:global>
-  * { box-sizing: border-box; }
-  :root {
-    color-scheme: light;
-    --header-height: 68px;
-    --sidebar-left-width: 264px;
-    --sidebar-right-width: 264px;
-    --page-bg: #f3f5fa;
-    --surface: #fff;
-    --ink: #182033;
-    --muted: #64708a;
-    --line: #d8deeb;
-    --accent: #3857a6;
-    --accent-hover: #2d478f;
-    --accent-soft: #e9efff;
-  }
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 1rem); }
-  body { margin: 0; min-height: 100vh; background: var(--page-bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
-  .layout-container { display: grid; grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr) var(--sidebar-right-width); min-height: calc(100vh - var(--header-height)); }
-  .main-content { min-width: 0; width: 100%; max-width: 1200px; margin: 0 auto; padding: 1.25rem clamp(1.5rem, 4vw, 3.5rem); }
-  .main-content > *:first-child { margin-top: 0; }
-  .sidebar-right-wrapper { min-width: 0; border-left: 1px solid var(--line); background: #f8faff; }
-  .site-footer { grid-column: 1 / -1; background: var(--surface); border-top: 1px solid var(--line); padding: 1.25rem; text-align: center; color: var(--muted); font-size: .85rem; }
-  .site-footer p { margin: 0; }
-  .sidebar-overlay { display: none; }
-  :focus-visible { outline: 3px solid #7894ee; outline-offset: 3px; }
-  .skip-link { position: fixed; z-index: 500; top: .5rem; left: .5rem; transform: translateY(-160%); background: var(--accent); color: white; padding: .6rem 1rem; border-radius: .5rem; }
-  .skip-link:focus { transform: translateY(0); }
-  @media (max-width: 1120px) {
-    :root { --sidebar-left-width: 240px; }
-    .layout-container { grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr); }
-    .sidebar-right-wrapper { display: none; }
-  }
-  @media (max-width: 760px) {
-    :root { --header-height: 112px; }
-    .layout-container { display: block; min-height: calc(100vh - var(--header-height)); }
-    .main-content { padding: 1.5rem 1rem 2.5rem; }
-    .sidebar-overlay.open { display: block; position: fixed; inset: var(--header-height) 0 0; z-index: 190; background: rgb(16 23 40 / .48); }
-  }
-</style>
