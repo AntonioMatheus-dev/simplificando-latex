@@ -78,9 +78,11 @@ const headings = renderedHeadings.map((heading) => ({
   }
 
   .example-content {
-    background: rgb(37, 36, 36);
-    border-radius: 0.5rem;
-    padding: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    box-shadow: 0 8px 28px rgb(26 40 75 / 0.04);
   }
 
   .example-header {

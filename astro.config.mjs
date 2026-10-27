@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { searchIndexPlugin } from './src/integrations/search-index';
 
 export default defineConfig({
-  site: 'https://simplificando-latex.example.com',
+  site: 'https://simplificando-latex.netlify.app',
   integrations: [mdx(), sitemap(), searchIndexPlugin()],
   markdown: {
     shikiConfig: {
