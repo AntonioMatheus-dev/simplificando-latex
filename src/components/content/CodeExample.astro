@@ -25,7 +25,8 @@ const { title, language = 'latex', code } = Astro.props;
   }
 
   .code-header {
-    background-color: #f4f4f5;
+    background-color: rgba(15, 23, 42, 0.96);
+    color: var(--ink);
     padding: 0.75rem 1rem;
     display: flex;
     justify-content: space-between;
@@ -37,11 +38,13 @@ const { title, language = 'latex', code } = Astro.props;
     margin: 0;
     font-size: 0.95rem;
     font-weight: 600;
+    color: var(--ink);
   }
 
   .language {
     font-size: 0.8rem;
-    background-color: var(--line);
+    background-color: rgba(148, 163, 184, 0.12);
+    color: var(--ink);
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
   }

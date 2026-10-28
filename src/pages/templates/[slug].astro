@@ -188,7 +188,7 @@ const templateCode = template.data.arquivo
   .template-body :global(h3) {
     font-size: 1.25rem;
     margin: 1.5rem 0 0.75rem 0;
-    color: #444;
+    color: var(--ink);
   }
 
   .template-body :global(p) {
@@ -203,9 +203,19 @@ const templateCode = template.data.arquivo
 
   .template-body :global(li) {
     margin-bottom: 0.5rem;
+    color: var(--ink);
   }
 
-.template-tags {
+  .template-body :global(code) {
+    background-color: rgba(148, 163, 184, 0.12);
+    color: #dfeafc;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+  }
+
+  .template-tags {
     margin-top: 2rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
@@ -214,7 +224,7 @@ const templateCode = template.data.arquivo
   .template-tags h3 {
     font-size: 0.9rem;
     margin: 0 0 0.75rem 0;
-    color: #555;
+    color: var(--muted);
   }
 
   .tags-list {
@@ -226,8 +236,9 @@ const templateCode = template.data.arquivo
   .tag {
     font-size: 0.8rem;
     padding: 0.25rem 0.75rem;
-    background-color: #f4f4f5;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--line);
     border-radius: 1rem;
-    color: var(--muted);
+    color: var(--ink);
   }
 </style>

@@ -82,8 +82,14 @@ const erros = await getCollection('erros');
     font-size: 1rem;
     border: 1px solid var(--line);
     border-radius: 0.5rem;
+    background: rgba(15, 23, 42, 0.9);
+    color: var(--ink);
     outline: none;
     transition: border-color 0.2s;
+  }
+
+  .search-box input::placeholder {
+    color: var(--muted);
   }
 
   .search-box input:focus {
@@ -102,18 +108,19 @@ const erros = await getCollection('erros');
 
   .erro-card {
     display: block;
-    background: white;
+    background: rgba(15, 23, 42, 0.9);
     border: 1px solid var(--line);
     border-radius: 0.5rem;
     padding: 1.5rem;
     text-decoration: none;
     color: inherit;
     transition: all 0.2s;
+    box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
   }
 
   .erro-card:hover {
     border-color: #ef4444;
-    box-shadow: 0 4px 6px rgba(239, 68, 68, 0.1);
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.18), 0 8px 22px rgba(15, 23, 42, 0.5);
   }
 
   .erro-meta {
@@ -137,9 +144,9 @@ const erros = await getCollection('erros');
   .meta-tag {
     font-size: 0.7rem;
     padding: 0.2rem 0.5rem;
-    background-color: #f4f4f5;
+    background-color: rgba(74, 184, 255, 0.12);
     border-radius: 0.25rem;
-    color: var(--muted);
+    color: var(--ink);
   }
 
   .erro-card h2 {

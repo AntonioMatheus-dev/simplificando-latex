@@ -87,16 +87,17 @@ const dificuldadeLabels: Record<string, string> = {
   }
 
   .guide-item {
-    background: white;
+    background: rgba(15, 23, 42, 0.9);
     border: 1px solid var(--line);
     border-radius: 0.5rem;
     padding: 1.5rem;
     transition: all 0.2s;
+    box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
   }
 
   .guide-item:hover {
-    border-color: #999;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(74, 184, 255, 0.2), 0 8px 22px rgba(15, 23, 42, 0.5);
   }
 
   .guide-meta {

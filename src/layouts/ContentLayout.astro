@@ -76,7 +76,7 @@ const { title, description, author, pubDate } = Astro.props;
   .article-content :global(h3) {
     font-size: 1.25rem;
     margin: 1rem 0 0.5rem 0;
-    color: #35415a;
+    color: var(--ink);
   }
 
   .article-content :global(p) {
@@ -84,18 +84,21 @@ const { title, description, author, pubDate } = Astro.props;
   }
 
   .article-content :global(code) {
-    background-color: #f4f4f5;
+    background-color: rgba(148, 163, 184, 0.12);
+    color: #dfeafc;
     padding: 0.2rem 0.4rem;
     border-radius: 0.25rem;
     font-family: 'Courier New', monospace;
   }
 
   .article-content :global(pre) {
-    background-color: #f4f4f5;
+    background-color: #1f2937;
+    color: #f3f4f6;
     padding: 1rem;
     border-radius: 0.5rem;
     overflow-x: auto;
     margin-bottom: 1rem;
+    border: 1px solid var(--line);
   }
 
   .article-content :global(ul),
