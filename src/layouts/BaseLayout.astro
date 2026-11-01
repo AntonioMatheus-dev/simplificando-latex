@@ -2,7 +2,6 @@
 import CopyButton from '@/components/ui/CopyButton.astro';
 import Header from '@/components/navigation/Header.astro';
 import SidebarLeft from '@/components/navigation/SidebarLeft.astro';
-import faviconUrl from '@/assets/favicon.png';
 
 interface Props { title: string; }
 const { title } = Astro.props;
@@ -14,7 +13,7 @@ const { title } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="description" content="Simplificando LaTeX - Tutoriais, guias e templates" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href={faviconUrl.src} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <style is:inline>

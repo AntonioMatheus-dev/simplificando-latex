@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Simplificando LaTeX favicon">
+  <rect x="38" y="38" width="436" height="436" rx="90" fill="#4CB6E6"/>
+  <g fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="125" y="285" font-size="230" dominant-baseline="middle">{</text>
+    <text x="386" y="285" font-size="230" text-anchor="end" dominant-baseline="middle">}</text>
+    <text x="257" y="300" font-size="180" text-anchor="middle" dominant-baseline="middle">~</text>
+  </g>
+</svg>
