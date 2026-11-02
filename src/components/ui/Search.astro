@@ -128,8 +128,6 @@
       })
       .catch((error: unknown) => {
         console.error('Não foi possível carregar o índice de busca.', error);
-        showMessage('A busca está temporariamente indisponível.');
-        status.textContent = 'A busca está temporariamente indisponível.';
       });
 
     input.addEventListener('input', () => renderResults(input.value));
